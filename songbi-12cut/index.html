@@ -1,0 +1,1077 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12컷 웹툰 만들기</title><style>
+@font-face{font-family:"Jua";src:url("글꼴/Jua.ttf")}
+@font-face{font-family:"Gowun Dodum";src:url("글꼴/GowunDodum.ttf")}
+@font-face{font-family:"Nanum Pen";src:url("글꼴/NanumPen.ttf")}
+:root{--navy:#26345c;--ink:#1f2740;--mute:#5d6785;--sky:#e9eef8;--line:#cbd4e8;--gold:#f3b52c;--goldl:#fff3d3;--pink:#d9607f;--olive:#4f6338;--w:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--sky);word-break:keep-all}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{height:64px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:0 22px}
+header h1{font:400 23px "Jua","Malgun Gothic",sans-serif;margin:0;white-space:nowrap}
+header .ti{flex:1;min-width:0;color:#d5dcf0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:transparent;border:1px solid #7f8db8;color:#fff;border-radius:6px;padding:6px 13px;white-space:nowrap}
+header button:hover{background:#364677}
+header #bs{background:#d92d20;border-color:#d92d20;font-weight:700}
+header #bs:hover{background:#b42318}
+#sv{font-size:14px;color:#d5dcf0;white-space:nowrap}
+.app{display:grid;grid-template-columns:268px minmax(0,1fr) 172px;height:calc(100% - 64px)}
+nav{overflow:auto;padding:16px 10px 40px 14px;border-right:1px solid var(--line);background:#f5f8fd}
+nav h2{font:400 17px "Jua","Malgun Gothic",sans-serif;margin:18px 6px 4px;color:var(--navy)}
+nav h2:first-child{margin-top:2px}
+nav button{display:grid;grid-template-columns:20px 1fr;gap:7px;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;font-size:14.5px;line-height:1.4}
+nav button:hover{background:#e4ebf8}
+nav button.on{background:var(--navy);color:#fff}
+nav i{width:17px;height:17px;margin-top:2px;border:2px solid #9aa7c7;border-radius:3px;display:block}
+nav .ok i{background:var(--gold);border-color:var(--gold)}
+main{overflow:auto;padding:30px 36px 90px}
+.wrap{max-width:820px;margin:0 auto}
+.wrap.wide{max-width:1120px}
+.num{color:var(--pink);font-weight:700}
+.wrap>h2{font:400 31px/1.3 "Jua","Malgun Gothic",sans-serif;color:var(--navy);margin:0 0 6px}
+.lead{margin:0 0 24px;font-size:17px;color:var(--mute)}
+section{background:#fff;border:1px solid var(--line);padding:20px 22px;margin-bottom:16px}
+section h3{font:400 19px "Jua","Malgun Gothic",sans-serif;margin:0 0 10px;color:var(--navy)}
+section p{margin:0 0 12px}
+.hint{color:var(--mute);font-size:14.5px}
+.pr{white-space:pre-wrap;background:#fbfcfe;border-left:4px solid var(--navy);padding:14px 16px;font:15px/1.7 inherit;font-size:15px;max-height:340px;overflow:auto;margin:12px 0 0}
+textarea{width:100%;border:1px solid #9fadd0;border-radius:4px;padding:12px;background:#fff;resize:vertical;line-height:1.6}
+textarea.big{min-height:190px}
+input[type=text]{border:1px solid #9fadd0;border-radius:4px;padding:8px 11px;width:100%;background:#fff}
+select{border:1px solid #9fadd0;border-radius:4px;padding:7px 9px;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.b{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:8px 15px}
+.b:hover{background:#edf1fa}
+.b.go{background:var(--gold);border-color:var(--gold);color:#2b2205;font-weight:700;padding:11px 20px;font-size:17px}
+.b.go:hover{background:#e6a71c}
+.b.s{padding:4px 10px;font-size:14px}
+.b:disabled{opacity:.45;cursor:default}
+.f{display:grid;grid-template-columns:130px 1fr;gap:9px 12px;align-items:center;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 14px}
+.chips button{border:1px solid #9fadd0;background:#fff;border-radius:6px;padding:4px 12px}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.at{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.at div{width:134px;font-size:14px;line-height:1.4}
+.at img,.at .no{width:134px;height:112px;object-fit:contain;background:var(--sky);display:block;margin-bottom:5px}
+.at .no{display:grid;place-items:center;color:var(--pink);text-align:center;padding:8px;border:1px dashed var(--pink);background:#fff}
+.at .row{gap:5px;margin-top:4px}
+.drop{border:2px dashed #8f9fc7;background:#f8faff;min-height:210px;display:grid;place-items:center;text-align:center;padding:14px;cursor:pointer;position:relative;width:100%}
+.drop.over{background:var(--goldl);border-color:var(--gold)}
+.drop img{max-width:100%;max-height:430px;display:block;margin:auto}
+.warn{background:#fdeef2;border-left:4px solid var(--pink);padding:9px 13px;margin:0 0 12px}
+.good{background:var(--goldl);border-left:4px solid var(--gold);padding:9px 13px;margin:12px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+th{background:var(--sky);font-weight:700;white-space:nowrap}
+td input[type=text],td select{border-color:transparent;padding:4px 6px;width:100%}
+td input[type=text]:hover,td input[type=text]:focus{border-color:#9fadd0}
+.ft{display:flex;justify-content:space-between;margin-top:22px}
+aside{background:#fff;border-left:1px solid var(--line);overflow:auto;padding:14px 16px 40px}
+aside h2{font:400 16px "Jua","Malgun Gothic",sans-serif;margin:0 0 10px;color:var(--navy);text-align:center}
+aside button{display:block;width:100%;aspect-ratio:4/3;margin:0 0 9px;border:2px solid var(--ink);background:#fff;padding:0;position:relative;overflow:hidden;color:#8b97b8;font:400 20px "Jua","Malgun Gothic",sans-serif}
+aside button img{width:100%;height:100%;object-fit:cover;display:block}
+aside button.gap{margin-bottom:26px}
+aside button.cur{outline:4px solid var(--gold)}
+aside button span{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-size:12px;padding:1px 7px}
+.vers{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.vers>div{width:104px;font-size:13px}
+.vers button.v{border:3px solid transparent;padding:0;background:none;display:block;width:104px;height:80px}
+.vers button.v.on{border-color:var(--gold)}
+.vers img{width:100%;height:100%;object-fit:cover}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+.page{background:#fff;border:1px solid var(--line);padding:0;overflow:hidden}
+.page canvas{display:block;width:100%;touch-action:none}
+.page .cw.sel{outline:3px solid var(--gold);outline-offset:-3px}
+.side{position:sticky;top:0;max-height:calc(100vh - 110px);overflow-y:auto}
+.side section{padding:15px 17px;margin-bottom:12px}
+.side label{display:block;margin:9px 0 3px;font-size:14.5px;color:var(--mute)}
+.side input[type=range]{width:100%;accent-color:var(--navy)}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+#toast.on{opacity:1}
+dialog{border:0;border-radius:8px;padding:26px 28px;max-width:440px}
+dialog::backdrop{background:rgba(31,39,64,.55)}
+dialog .row{justify-content:flex-end;margin-top:18px}
+summary{cursor:pointer;color:var(--navy);font-weight:700}
+@media(max-width:1180px){.app{grid-template-columns:230px minmax(0,1fr) 128px}.ed{grid-template-columns:1fr}.side{position:static;max-height:none;overflow:visible}main{padding:24px 20px 80px}}
+@media(max-width:820px){.app{display:block;height:auto}nav{border:0;max-height:220px}aside{display:none}header{flex-wrap:wrap;height:auto;padding:10px 14px}.f{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 연한 하늘색 광택 버튼 */
+.b,.b.go,header button,.chips button{color:#14466b;border:1px solid #8ec6e3;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.45) 45%,rgba(255,255,255,0) 52%,rgba(255,255,255,.35)),#c4e6f7;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 5px rgba(47,127,176,.2),0 1px 3px rgba(20,70,107,.2)}
+.b:hover,.b.go:hover,header button:hover,.chips button:hover{filter:brightness(1.04) saturate(1.15);background:linear-gradient(180deg,#fff,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 52%,rgba(255,255,255,.45)),#c4e6f7}
+.chips button.on,.chips button.on:hover{color:#fff;border-color:#2f7fb0;font-weight:700;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.15) 45%,rgba(255,255,255,0) 52%),#3b93c4}
+header #bs,header #bs:hover{color:#fff;border-color:#b42318;font-weight:700;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 52%,rgba(255,255,255,.15)),#d92d20;text-shadow:0 1px 2px rgba(80,0,0,.45)}
+header #bn,header #bn:hover{color:#fff;border-color:#000;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.15) 45%,rgba(255,255,255,0) 52%,rgba(255,255,255,.1)),#111}
+.b.go.pc,.b.go.pc:hover{color:#fff;border-color:#007a66;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.18) 45%,rgba(255,255,255,0) 52%,rgba(255,255,255,.12)),#009880;text-shadow:0 1px 2px rgba(0,50,40,.45)}
+.how{margin:0 0 14px;padding:12px 16px 12px 38px;background:#f2f8fd;border-radius:10px;font-size:1.06em;line-height:1.9}
+.how li::marker{font-weight:700}
+.warn[hidden]{display:none}
+.chg{color:#d92d20;background:#fdeef2;border-radius:6px;padding:0 5px;font-size:.85em;white-space:nowrap}
+.sync{background:#f2f8fd;border-radius:10px;padding:9px 13px;margin:0 0 12px}
+
+/* 자개 단추: 네모 + 얇은 금띠 */
+.b,.b.go,header button,.chips button,.b.go.pc,header #bs,header #bn{border-radius:2px}
+.b,.b:hover,.b.go,.b.go:hover,header button,header button:hover,.chips button,.chips button:hover{border:1px solid #c29a3c;color:#24365a;background:#f2f8fd;box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 1px 3px rgba(90,70,20,.18)}
+/* 「칸 크게 보기」「다음으로」는 자개 그대로 */
+.b.pearl,.b.pearl:hover{background:linear-gradient(125deg,#fdfbf7 0%,#f6e3ee 20%,#e2ecfa 40%,#dcf4ea 60%,#fbf3da 80%,#efe4f8 100%)}
+.chips button.on,.chips button.on:hover{color:#fff;border:1px solid #d9b25a;font-weight:700;background:linear-gradient(125deg,#2b4a78,#4b5f9c 30%,#3f7f93 55%,#6a5a96 80%,#2b4a78)}
+.b.go.pc,.b.go.pc:hover{color:#fff;border-color:#d9b25a;background:linear-gradient(125deg,#067a66,#12a08c 28%,#3f8fb0 48%,#159c7c 68%,#8a7fb8 86%,#067a66)}
+header #bs,header #bs:hover{color:#fff;border-color:#e2bd66;background:linear-gradient(125deg,#b42318,#dd4436 30%,#c0456f 52%,#d92d20 75%,#b42318)}
+header #bn,header #bn:hover{color:#fff;border-color:#e2bd66;background:linear-gradient(125deg,#111,#2d2d3c 30%,#1d3a40 52%,#33283f 75%,#111)}
+.b:hover,.b.go:hover,header button:hover,.chips button:hover{filter:brightness(1.05)}
+
+/* 제목: 「완전 처음으로」와 같은 자개 단추 + 흰 글씨 */
+header h1{font-size:27px;line-height:1.2;padding:7px 18px 6px;color:#fff;border:1px solid #e2bd66;border-radius:2px;background:linear-gradient(125deg,#111,#2d2d3c 30%,#1d3a40 52%,#33283f 75%,#111);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 1px 3px rgba(90,70,20,.18)}
+
+/* 은색 단추(단색): 금띠 테두리는 그대로 */
+.b.sil,.b.sil:hover{background:#f2f8fd}
+
+</style></head><body><div class="app"><nav aria-label="만드는 순서"></nav><main></main><aside aria-label="나의 12컷"></aside></div><div id="toast" role="status"></div><script>
+const P={
+p01:{t:'나만의 이야기 고르기',d:'장르, 소재, 분위기를 정해서 AI에게 작가 역할을 맡겨요.',x:`너는 나와 함께 12컷 단편 웹툰을 만드는 작가야.
+
+먼저 아래 세 가지를 한 번에 질문해 줘.
+
+1. 어떤 장르나 주제로 만들고 싶나요?
+예: 코믹, 로맨스, 복수, 가족, 힐링, 미스터리, 공포, 판타지, 액션, 성장
+
+2. 넣고 싶은 소재나 경험이 있나요?
+예: AI 공부, 연인과의 다툼, 가족 여행, 직장 생활, 반려동물
+
+3. 이야기의 전체 분위기는 어땠으면 좋겠나요?
+예: 유쾌하게, 달달하게, 통쾌하게, 따뜻하게, 긴장감 있게, 뭉클하게
+
+내가 답하기 전에는 작품 제목이나 인물 이름을 정하지 마.
+답변을 받은 뒤에는 내 취향을 정리하고, 이후 요청에 맞춰 제작을 이어가 줘.
+정하지 않은 세부 설정은 내 취향에 맞게 자연스럽게 제안해 줘.
+
+위 예시나 참고 그림 속 인물과 이야기를 내 설정으로 자동 적용하지 마.`},
+p02:{t:'중심 콘셉트 잡기',d:'컷을 나누기 전에, 끝까지 이어 갈 이야기의 중심을 정해요.',n:['p01'],x:`앞에서 내가 선택한 장르·소재·분위기를 바탕으로,
+12컷 단편 웹툰의 중심 콘셉트를 잡아줘.
+아직 컷을 나누거나 이미지를 만들지는 마.
+
+먼저 다음 항목을 각각 한 줄로 정리해 줘.
+
+1. 장르
+2. 이야기를 끝까지 이끌 중심 소재
+3. 전체 분위기
+4. 핵심 감정
+5. 두 인물의 관계
+
+이 조합으로 시작부터 결말까지 완성할 수 있는
+웹툰 콘셉트를 딱 하나 제안해 줘.
+
+이어서 다음 내용을 연결된 줄거리로 설명해 줘.
+
+- 두 인물은 각각 무엇을 원하는가?
+- 어떤 사건 때문에 이야기가 시작되는가?
+- 서로의 바람이나 행동이 어떻게 부딪히는가?
+- 그 행동 때문에 다음에 어떤 상황이 벌어지는가?
+- 어떤 계기로 감정이나 생각이 달라지는가?
+- 마지막에 어떤 선택을 하며, 무엇이 달라지는가?
+
+사건을 나열하지 말고,
+앞선 행동이 다음 상황으로 이어지도록 구성해 줘.
+긴장이 높아지는 순간과 풀리는 순간도 드러내 줘.
+
+제작 조건:
+- 주요 인물은 2명
+- 장소는 2~3곳
+- 결말이 있는 12컷 단편으로 담을 수 있는 이야기
+- 시장 조사, 홍보 전략, 다른 매체의 기획은 생략
+- 내가 선택한 이야기와 취향에 집중
+
+콘셉트와 전체 줄거리까지만 제안하고,
+내가 확인한 뒤에 컷 구성으로 넘어가 줘.`},
+p03:{t:'내 웹툰의 작품 설정 확정하기',d:'제목과 두 인물을 정해요. 답이 나오면 아래에 제목과 이름을 적어 두세요.',n:['p02'],f:'names',x:`앞에서 만든 콘셉트를 내 웹툰 작품으로 구체화해 줘.
+아직 컷을 나누거나 이미지를 만들지는 마.
+
+다음 내용을 작성해 줘.
+
+1. 작품 제목
+2. 한 줄 로그라인: 주인공·핵심 갈등·목표가 드러나는 문장
+3. 핵심 사건: 이야기를 시작하고 변화시키는 사건
+4. 마지막 장면: 인물의 행동과 감정 변화가 보이는 결말
+
+주요 인물은 2명으로 설정해 줘.
+- M01: 주인공
+- M02: 상대 인물
+
+이미 정한 이름이 있으면 유지하고,
+없으면 작품에 어울리는 이름을 새로 제안해 줘.
+
+인물별로 다음 항목을 간단한 표로 정리해 줘.
+인물 ID / 이름 / 나이 / 직업 / 종족 / 성별 /
+성격 / 원하는 것 / 두 사람의 관계
+
+주요 장소는 작품에 맞는 2~3곳으로 정하고,
+각 장소가 이야기에서 어떤 역할을 하는지도 적어 줘.
+
+설정은 결말이 있는 12컷 단편으로 담을 수 있게 구성해 줘.
+시장 조사나 다른 매체의 기획은 생략해 줘.
+
+내가 수정한 내용은 기존 설정보다 우선하고,
+이후 제작에서는 확정한 이름·인물 ID·설정을 일관되게 사용해 줘.`},
+p04:{t:'후킹 문장과 이야기 방향 정하기',d:'독자가 멈춰서 보게 만드는 한 문장을 써요.',n:['p03'],x:`앞에서 확정한 작품 제목과 두 인물의 이름·설정을 유지해 줘.
+
+먼저 독자의 관심을 끄는 후킹 문장을 하나 써줘.
+이야기에 실제로 있는 갈등을 활용하고,
+원작에 없는 사건을 넣거나 과장하지 마.
+
+이어서 아래 여섯 항목을 표로 정리해 줘.
+
+1. 독자: 어떤 독자가 이 이야기에 공감하는가?
+2. 톤·어조·말투: 전체 분위기와 대사의 표현 방식은 어떠한가?
+3. 주인공: 누구이며, 현재 어떤 상황에 놓여 있는가?
+4. 사건: 무엇이 일어나 관계나 일상이 흔들리는가?
+5. 목표: 주인공은 무엇을 이루거나 되돌리려 하는가?
+6. 결말: 어떤 선택과 행동으로 이야기가 끝나며, 무엇이 달라지는가?
+
+각 항목은 한두 문장으로 짧게 작성해 줘.
+서로 다른 이야기나 새로운 설정을 추가하지 말고,
+지금 확정한 콘셉트와 내가 수정한 내용을 구체화해 줘.
+
+아직 컷 구성이나 이미지 생성은 하지 마.`},
+p05:{t:'시작부터 결말까지, 3막 시놉시스 만들기',d:'시작, 변화, 결말을 짧게 이어 써요.',n:['p03','p04'],x:`앞에서 확정한 내 작품의 제목, 인물, 관계, 장소와
+내가 수정한 사건·결말을 유지해서 3막 시놉시스를 써줘.
+
+1막 — 인물과 사건의 시작
+주인공의 일상과 두 인물의 관계를 보여주고,
+어떤 사건으로 갈등이 시작되는지 써줘.
+
+2막 — 주인공의 행동과 변화
+1막의 사건 때문에 주인공이 어떤 행동을 하는지,
+그 과정에서 무엇을 겪고 감정이나 생각이 어떻게 달라지는지 써줘.
+
+3막 — 주인공의 선택과 결말
+달라진 마음이 구체적인 선택과 행동으로 드러나게 하고,
+처음의 갈등이 어떻게 마무리되는지 써줘.
+
+작성 조건:
+- 각 막은 네 문장 이내로 작성해 줘.
+- 앞의 사건이 다음 행동의 이유가 되도록 연결해 줘.
+- 감정을 설명만 하지 말고 행동과 짧은 대사로 보여줘.
+- 주요 인물 2명, 장소 2~3곳의 범위를 유지해 줘.
+- 내가 정하지 않은 큰 사건이나 인물을 추가하지 마.
+- 긴 연재가 아니라 12컷 한 편 안에서 사건과 감정이 마무리되게 해줘.
+- 내가 지정한 마지막 장면이 있다면 반드시 반영해 줘.
+- 아직 컷을 나누거나 이미지 프롬프트를 작성하지 마.`},
+p06:{t:'행동으로 드러나는 캐릭터 프로필 만들기',d:'성격 때문에 어떤 말과 행동을 하는지 연결해요. 외형과 말투도 여기서 정해요.',n:['p03','p05'],x:`앞에서 확정한 작품 설정과 3막 시놉시스를 바탕으로
+M01과 M02의 캐릭터 프로필을 만들어 줘.
+
+이미 정한 이름과 인물 ID는 바꾸지 마.
+
+각 인물의 다음 항목을 표로 정리해 줘.
+
+1. 역할: 이야기에서 어떤 역할을 하는가?
+2. 성격: 상황에 반응하는 특징은 무엇인가?
+3. 동기: 무엇을 원하며, 왜 원하는가?
+4. 부족한 점: 어떤 약점이 갈등을 만드는가?
+5. 말투: 문장 길이, 표현 습관, 감정에 따른 변화
+6. 습관: 반복적으로 드러나는 작은 행동
+7. 외형: 머리, 얼굴, 체형, 의상, 주요 소품
+
+각 설정을 시놉시스에서 실제로 하는 행동과 연결해 줘.
+예: “조급하다 → 상대의 말을 끝까지 듣지 않고 대답한다.”
+
+두 인물의 생김새와 말투는 쉽게 구분되게 해줘.
+인물별로 말투를 보여주는 짧은 대사 예시도 2개씩 써줘.
+
+작성 조건:
+- 확정된 설정과 내가 수정한 내용을 우선해 줘.
+- 빈 설정만 기존 이야기에 맞게 보완해 줘.
+- 새로운 주연이나 큰 사건을 추가하지 마.
+- 장면별 의상 변화가 있다면 기본 외형과 구분해 줘.
+- 각 항목은 한두 문장으로 짧게 정리해 줘.
+- 이후 콘티·대사·이미지 제작에서도 이 설정을 유지해 줘.`},
+p07:{t:'이야기가 펼쳐질 배경과 세계관 정하기',d:'장소마다 D01, D02 번호를 붙여요. 답이 나오면 아래에 장소 이름을 적어 두세요.',n:['p03','p05'],f:'bgs',x:`확정한 작품 설정과 시놉시스를 바탕으로,
+이야기에 실제로 필요한 주요 공간을 정해 줘.
+
+각 배경에 D01, D02처럼 고정 ID를 붙여 줘.
+필요한 경우에만 D03, D04까지 추가하고,
+번호를 채우려고 불필요한 장소를 만들지는 마.
+
+장소가 하나뿐인 이야기라면,
+같은 장소의 서로 다른 구역이나 바라보는 방향을 구분해 줘.
+이때 같은 장소라는 점과 공통 구조를 유지해 줘.
+
+각 배경을 다음 항목으로 표에 정리해 줘.
+
+1. 배경 ID와 공간 이름
+2. 시대·계절·시간대
+3. 위치와 다른 공간과의 연결
+4. 문·창문·가구·주요 소품의 배치
+5. 주요 색과 빛의 방향·분위기
+6. 두 인물이 이곳에서 실제로 겪는 사건
+
+인물의 이동이 자연스럽도록 공간 연결 순서도 적어 줘.
+현재 장소와 회상 속 장소가 있다면 구분해 줘.
+
+마지막으로 작품에서 실제로 쓰일 세계관 규칙을
+정확히 세 문장으로 정리해 줘.
+시대와 현실성, 가능한 일과 불가능한 일,
+인물의 행동에 영향을 주는 조건을 중심으로 써줘.
+
+확정한 인물·사건·결말은 바꾸지 말고,
+이야기에 쓰이지 않는 거창한 설정은 추가하지 마.
+이후 콘티와 이미지 제작에서도 이 배경 설정을 유지해 줘.`},
+p08:{t:'사건·행동·감정의 흐름 연결하기',d:'어떤 행동을 할 때 어떤 감정이 생기는지 한 줄로 이어요.',n:['p05','p06','p07'],x:`지금까지 만든 3막 이야기와 캐릭터, 세계관을 연결해 줘.
+핵심 사건이나 감정의 흐름을 만들겁니다
+
+각 막마다 다음 내용을 정리해 줘.
+- 핵심 사건
+- M01이 하는 행동
+- 그 행동의 결과로 달라지는 감정
+- 달라진 감정 때문에 이어지는 다음 행동
+
+‘어떤 행동을 할 때 → 어떤 감정이 생기는지’,
+‘감정이 달라지면 → 어떤 행동을 하는지’를 연결해 줘.
+
+감정은 짧은 독백과 표정, 시선, 몸짓으로 드러내 줘.
+마지막에는 시작의 감정이 마지막 장면에서 어떻게 달라지는지
+화살표로 연결해 한 줄로 정리해 줘.
+
+이미 만든 사건을 구체화하고,
+새로운 갈등이나 인물을 덧붙이지 마.
+확정한 이름과 설정, 내가 수정한 내용을 유지해 줘.
+아직 컷을 나누지 말고, 12컷 단편에 담을 수 있게 간결하게 써줘.`},
+px:{t:'중요한 장면을 깊게 표현하기',d:'꼭 하지 않아도 돼요. 더 살리고 싶은 장면이 있을 때만 쓰세요.',o:1,f:'deep',n:['p05','p08'],x:`지금까지 만든 이야기에서 아래 장면을 더 깊게 표현해 줘.
+
+- 강조하고 싶은 장면: [장면 입력]
+- 독자가 느꼈으면 하는 감정: [감정 입력]
+- 특히 부각하고 싶은 부분: [내용 입력]
+
+확정한 인물과 사건, 결말은 유지하면서
+다음 내용을 구체적으로 묘사해 줘.
+
+1. 인물이 보고 듣는 주변 상황
+2. 감정이 드러나는 표정·시선·손동작·자세
+3. 겉으로 말하지 못하는 짧은 속마음
+4. 그 감정 때문에 선택하는 행동
+5. 행동의 결과로 달라지는 감정과 다음 장면의 연결
+
+“슬프다”, “다급하다”라고 설명하는 데 그치지 말고,
+독자가 그림으로 볼 수 있는 행동으로 보여줘.
+
+‘행동 → 감정 변화 → 다음 행동’이 자연스럽게 이어지게 해줘.
+새로운 인물이나 갈등을 추가하지 말고,
+12컷 단편에 담을 수 있도록 핵심 묘사만 골라줘.`},
+p09:{t:'A01 창작 기준 문서 묶기',d:'지금까지 정한 것을 한 문서로 묶어요. 앞으로 모든 단계가 이 문서를 따라가요.',doc:'A01',n:['p03','p04','p05','p06','p07','p08','px'],x:`지금까지 확정한 작품 설정을 모아 ‘A01 창작 기준 문서’를 작성해줘. 이 문서는 앞으로 콘티·대사·캐릭터 시트·배경·이미지·영상·음악을 제작할 때 공통 기준으로 사용한다. 이후 내가 설정을 수정하면 A01에도 반영해줘.
+
+지금까지 정한 내 작품을 절대 기준이 될 A01창작 기준 문서로 묶어줘
+제목, 장르, 소재, 톤, 로그라인, M01/M02의 실제 이름과 프로필
+D01/D02/D03/D04의 설정, 3막핵심사건, 마지막 장면을 포함해줘
+이후의 모든 제작 요청은 이A01을 이어 받는다,
+아직 정하지 않은 작은 세부사항은 , 현재 이야기와 자연스럽게 연결하고 채우고, 앞으로 별도의 선택 질문없이 제작을 진행해줘`},
+p10:{t:'내 작품의 콘셉트 시트 만들기',d:'작품을 한 장으로 요약해요.',n:['p09'],x:`첨부한 A01 창작 기준 문서를 바탕으로 내 작품의 콘셉트 시트를 한 장 분량으로 만들어줘.
+
+제목, 로그라인, 장르, 독자, 두 인물, 세계관, 핵심 사건, 마지막 감정을 표로 정리해줘.
+
+이름과 설정은 A01 그대로 유지하고, 새로운 인물이나 사건은 추가하지 마.
+독자가 따로 정해져 있지 않으면 작품의 소재와 감정에 맞춰 짧게 제안해줘.
+
+완성한 표는 A01 문서 제목 바로 아래, 상세 본문 앞에 넣어줘.
+이미 콘셉트 요약표가 있다면 새 표로 교체하고, 기존 상세 본문은 그대로 유지해줘.`},
+p11:{t:'한 편으로 완결되는 시작·전개·결말 구성하기',d:'12컷을 시작 4컷, 전개 4컷, 결말 4컷으로 나눠요.',n:['p09'],x:`A01 창작 기준 문서의 3막 이야기를 바탕으로,
+이번에 완성할 12컷 단편 한 편의 구성을 정리해줘.
+
+시작 구간, 전개 구간, 결말 구간의 로그라인을
+각각 한 문장씩 쓰고, 표로 정리해줘.
+각 문장에는 해당 구간의 핵심 사건과 인물의 변화가 드러나게 해줘.
+
+- 시작 구간(C01~C04): 인물의 상황과 갈등이 시작되는 사건
+- 전개 구간(C05~C08): 갈등 때문에 하는 행동과 그에 따른 감정 변화
+- 결말 구간(C09~C12): 인물의 선택과 행동으로 갈등이 마무리되는 과정
+
+각 구간은 4컷으로 표현할 수 있는 분량으로 구성하고,
+앞 구간의 사건이 다음 구간의 행동으로 자연스럽게 이어지게 해줘.
+
+A01에서 확정한 이름, 인물, 배경, 핵심 사건과 마지막 장면은 유지해줘.
+새로운 주연이나 별개의 갈등은 추가하지 마.
+
+마지막은 다음 화 예고로 끝내지 말고,
+이번 사건이 해결되고 인물의 감정 변화가 마무리되게 해줘.
+
+표는 ‘구간 / 컷 범위 / 한 문장 로그라인’으로 작성해줘.
+지금은 구간별 구성만 정하고, 개별 컷의 상세 콘티나 이미지는 만들지 마.`},
+p12:{t:'콘티에 넣을 줄거리 만들기',d:'한 문장이 그림 한 컷이 돼요. 모두 12문장이에요.',n:['p09','p11'],x:`앞에서 만든 시작·전개·결말의 세 구간 로그라인을
+콘티용 줄거리로 풀어줘.
+
+각 구간을 네 문장씩, 총 12문장으로 작성해줘.
+각 문장은 이후 그림 한 컷의 기준으로 사용한다.
+
+- 시작 구간: C01~C04
+- 전개 구간: C05~C08
+- 결말 구간: C09~C12
+
+작성 조건:
+1. 한 문장에는 그림 한 컷에 담을 수 있는 중심 행동 하나만 넣어줘.
+2. 누가, 어디에서, 무엇을 하는지 분명하게 써줘.
+3. 인물은 ‘M01 실제 이름’, ‘M02 실제 이름’으로 표기해줘.
+4. 감정은 표정·시선·자세처럼 그림으로 보이는 모습으로 표현해줘.
+5. 한 컷 안에 장소 이동이나 시간 변화, 연속된 여러 행동을 묶지 마.
+6. 회상 장면은 현재와 구분되도록 표시해줘.
+7. 대사는 필요한 경우에만 해당 행동과 함께 짧게 넣어줘.
+8. 앞 컷의 사건이 다음 컷의 행동으로 자연스럽게 이어지게 해줘.
+
+A01의 확정된 인물·배경·핵심 사건·마지막 장면을 유지하고,
+새로운 인물이나 갈등은 추가하지 마.
+마지막 컷에서는 이번 사건과 감정이 마무리되게 해줘.
+
+세 구간 아래에 C01~C12 번호를 붙여 한 문장씩 출력해줘.
+카메라 구도나 이미지 생성 프롬프트는 아직 작성하지 마.`},
+p13:{t:'A02 콘티 표 만들기',d:'열두 문장을 그림 제작용 표로 바꿔요.',doc:'A02',n:['p09','p12'],x:`방금 만든 열두 문장을 바탕으로
+‘A02 콘티 표’를 만들어줘.
+
+표의 열은 다음 여섯 가지로 구성해줘.
+1. 컷 번호
+2. 장면 설명과 배경
+3. 등장인물 / 표정 / 동작
+4. 대사 또는 내레이션
+5. 컷 크기
+6. 강조 포인트
+
+컷 번호는 C01부터 C12까지 사용하고,
+앞의 한 문장을 한 컷에 대응시켜줘.
+
+각 열은 다음 기준으로 작성해줘.
+
+- 장면 설명과 배경:
+  어디에서 일어나는 장면인지 배경 ID와 공간 이름을 쓰고,
+  그림에 필요한 시간대·주변 환경·주요 소품을 구체적으로 적어줘.
+
+- 등장인물 / 표정 / 동작:
+  ‘M01 실제 이름’, ‘M02 실제 이름’으로 표기해줘.
+  해당 컷에 등장하는 인물만 쓰고,
+  표정·시선·자세와 중심 행동 하나를 분명하게 묘사해줘.
+
+- 대사 또는 내레이션:
+  인물의 말투와 상황에 맞게 짧게 써줘.
+  말이 필요 없는 컷은 ‘대사 없음’으로 표시해줘.
+  그림으로 보이는 내용을 불필요하게 반복해서 설명하지 마.
+
+- 컷 크기:
+  작은 컷·중간 컷·큰 컷 중 선택하고,
+  필요한 경우 가로형·세로형을 함께 적어줘.
+
+- 강조 포인트:
+  독자가 가장 먼저 보거나 느껴야 할
+  표정·행동·소품·감정 중 핵심을 적어줘.
+
+A01의 확정된 이름·외형·의상·배경·사건·결말을 유지해줘.
+장면에 따른 의상 변화와 소품의 상태,
+인물의 이동이 앞뒤 컷에서 자연스럽게 이어지게 해줘.
+
+새로운 인물이나 사건을 추가하지 말고,
+한 컷에 시간이나 장소가 다른 여러 행동을 묶지 마.
+마지막 컷은 이번 사건과 감정이 마무리되게 해줘.
+
+결과는 ‘A02 콘티 표’ 제목과 12행의 표로 작성해줘.
+이미지는 아직 생성하지 마.`},
+p14:{t:'각 컷에 필요한 인물·배경·카메라·소품 정리하기',note:'P14는 그림의 설계도예요. 😊 여기서 정한 위치와 소품이 그대로 12장의 그림이 돼요. 빠뜨리면 컷마다 그림이 달라져요.',d:'그림을 그릴 때 컷마다 무엇이 필요한지 확인해요.',n:['p09','p13'],x:`A01의 확정 설정과 A02 콘티를 바탕으로,
+그림 제작에 사용할 별도의 ‘컷 제작 목록’을 만들어줘.
+
+A02의 사건과 컷 순서는 그대로 유지해줘.
+컷 번호는 C01~C12를 사용하고, 다음 항목을 표로 정리해줘.
+
+1. 컷 번호와 장면 이름
+2. M01의 등장 여부
+3. M02의 등장 여부
+4. M03의 등장 여부 (제3의 인물이 없으면 ‘없음’)
+5. 배경 ID와 장소 이름
+6. 카메라 위치
+7. 인물의 화면 위치
+8. 필요한 소품
+
+작성 기준:
+- 인물 ID와 실제 이름을 함께 사용해줘.
+- 해당 컷에 나오지 않는 인물은 ‘없음’으로 표시해줘.
+- 손이나 발만 보이는 경우에는 그 부분을 명시해줘.
+- 배경 ID는 내 작품에서 이미 정한 번호와 장소를 그대로 사용해줘.
+- 카메라가 어디에서 어느 방향을 보는지 쉽게 설명해줘.
+- 인물의 위치는 왼쪽·중앙·오른쪽, 앞쪽·뒤쪽으로 구체적으로 적어줘.
+- 소품은 해당 컷에 필요한 것만 적어줘.
+
+현재 장면과 과거 회상이 있다면 구분하고,
+각 시점에 확정된 외형·의상·신발·소품을 적용해줘.
+현재 의상을 과거 장면에 일괄 적용하지 마.
+
+모니터나 노트북 속 이미지가 나오는 컷에서만
+실제 공간과 화면 속 배경·인물·의상을 구분해줘.
+화면 속 이미지를 다른 컷에 임의로 추가하지 마.
+
+노트북의 열림·닫힘, 신발, 소품의 위치가
+앞뒤 컷에서 자연스럽게 이어지는지도 확인해줘.
+
+내가 수정한 내용과 확정한 참고 이미지를 우선해줘.
+이미지 파일명만 보고 컷 번호나 사건 순서를 바꾸지 마.
+자료끼리 충돌하는 부분은 임의로 확정하지 말고,
+표 아래에 ‘확인 필요’로 따로 적어줘.
+
+새로운 사건이나 컷을 추가하지 말고,
+A02를 다시 쓰거나 이미지를 생성하지 마.`},
+p15:{t:'컷의 상황과 감정에 맞는 짧은 대사 만들기',d:'답을 붙여 넣으면 아래 대사표가 저절로 채워져요.',n:['p09','p13','p14'],f:'lines',x:`A01 기본문서와 A02 콘티, 수정된 컷 제작 목록을 먼저 읽고
+C01~C12의 대사표를 만들어줘.
+
+각 컷의 배경, 등장인물, 행동, 표정과 감정,
+앞뒤 컷의 흐름을 확인한 뒤 대사를 작성해줘.
+자료가 서로 다르면 내가 마지막으로 수정한 내용을 우선해줘.
+
+작성 조건:
+- 자연스러운 대화체로 써줘.
+- 말풍선 하나는 공백과 문장부호를 포함해 최대 40자로 해줘.
+- 한 컷의 말풍선은 0~3개야. 두 개 이상이면 표에서 같은 컷 번호를 줄마다 나눠 말하는 순서대로 써줘.
+- 이야기의 흐름에 따라 두 인물의 대화를 자유롭게 구성해줘.
+- 이미 확정한 대사는 줄이거나 바꾸지 마.
+  확정한 대사가 40자나 말풍선 3개를 넘으면, 지우거나 줄이지 말고 표 아래에 나에게 알려줘.
+- 두 인물의 실제 이름과 확정된 말투를 사용해줘.
+- 말로 하는 대사와 속마음, 내레이션을 구분해줘.
+- 침묵이 어울리는 컷은 종류를 ‘침묵’으로 표시하고,
+  화자와 문장 칸은 비워줘.
+- 그림만으로 전달되는 행동과 감정을 불필요하게 설명하지 마.
+- 대사에 맞추려고 사건, 컷 순서, 인물의 행동을 바꾸지 마.
+- 마지막 대사는 확정된 결말과 마지막 감정에 맞춰줘.
+
+표의 열은 ‘컷 번호 / 화자 / 종류 / 문장’으로 작성해줘.
+
+완성한 대사를 기존 A02 콘티의
+‘대사 또는 내레이션’ 칸에도 동일하게 반영해줘.
+나머지 다섯 열의 내용과 컷 순서는 그대로 유지해줘.
+
+출력 전에 다음을 확인해줘.
+1. C01~C12가 빠짐없이 있는가?
+2. 대사가 해당 컷의 인물·행동·감정과 맞는가?
+3. 말풍선이 하나당 40자 이내이고, 한 컷에 3개 이하인가?
+   (넘는 확정 대사는 그대로 두고 알려준다.)
+4. 침묵인 컷의 문장 칸이 비어 있는가?
+5. 대사표와 A02에 반영한 문장이 서로 같은가?
+
+결과는 대사표와 대사를 반영한 A02 콘티로 보여줘.`},
+p16:{t:'A03 그림 기준 정하기',d:'좋아하는 화풍 그림(B01)을 먼저 넣고, 두 인물의 외형과 화풍을 정해요.',n:['p09'],f:'style',at:['B01'],x:`A01의 두 인물 프로필과 작품 분위기, 첨부한 참고 이미지를 바탕으로 A03 그림 기준을 만들어줘.
+
+1. 인물별 외형
+M01과 M02의 실제 이름을 사용하고, 각각의 얼굴, 머리, 몸의 특징, 의상, 색, 신발, 소품을 구체적으로 표에 정리해줘.
+이미 정한 설정을 유지하고, 인간이 아닌 인물은 해당 종족에 맞는 외형을 사용해줘.
+현재·과거·외출 장면의 의상이 다르면 구분해서 적어줘.
+
+2. 공통 화풍
+{화풍}으로 통일해줘.
+첨부한 화풍 참고 이미지처럼 아주 얇고 매끄럽게 이어지는 실키한 선을 사용해줘.
+바깥 윤곽선도 두껍게 두르지 말고, 풍부한 표정과 자연스러운 몸짓, 깔끔한 채색과 부드러운 명암으로 표현해줘.
+
+3. 참고 이미지 적용
+인물의 외형은 캐릭터 시트를 기준으로 하고, 화풍 참고 이미지에서는 선과 채색의 느낌을 참고해줘.
+화풍 참고 이미지의 머리나 의상, 소품을 인물 설정에 임의로 가져오지 마.
+
+완성한 A03은 ‘인물별 외형 기준표’와 ‘공통 화풍 기준표’로 나누어 작성해줘.
+이후 모든 컷에서 같은 인물로 보이도록 기준을 명확하게 적고, 자료 사이에 충돌하는 설정은 임의로 결정하지 말고 확인할 항목으로 표시해줘.`},
+p17:{t:'주인공(M01) 기준 이미지 만들기',d:'주인공 한 명을 머리부터 발끝까지 그려요. 이 그림이 12컷의 기준이 돼요.',im:'M01',at:['B01'],n:['p09','p16'],x:`현재 대화의 A01(기본 뼈대)과 A03(그림 기준 문서)을 바탕으로
+M01의 실제 이름과 외형을 사용해 주인공 기준 이미지를 한 장 생성해줘.
+
+정면 전신으로, 얼굴이 잘 보이는 자연스러운 자세로 그려줘.
+머리부터 발끝까지 잘리지 않게 하고, 배경은 단순하고 밝게 해줘.
+
+A03에서 정한 얼굴, 머리, 체형, 의상, 색, 소품을 그대로 유지해줘.
+화풍과 선의 굵기, 채색, 명암도 A03의 기준을 따라줘.
+참고 이미지가 있다면 정해진 용도에 맞게 반영해줘.
+
+한 장에 주인공 한 명, 한 가지 자세만 넣어줘.
+설명 글자, 이름표, 말풍선 없이 실제 그림을 만들어줘.`},
+p18:{t:'상대 인물(M02) 기준 이미지 만들기',d:'주인공 그림을 함께 붙여서 화풍을 맞춰요.',im:'M02',at:['M01'],n:['p09','p16'],x:`현재 대화의 A01(기본 뼈대)과 A03(그림 기준 문서)을 바탕으로
+M02의 실제 이름과 외형을 사용해 상대 인물 기준 이미지를 한 장 생성해줘.
+
+첨부한 M01 이미지는 같은 작품의 화풍 참고용이야.
+선의 굵기, 채색, 명암은 맞추되 M01의 얼굴을 복제하지 마.
+
+M02 고유의 얼굴, 머리, 체형, 의상, 색, 신발, 소품은
+A03에서 정한 기준을 유지해줘.
+옷차림이 여러 벌이면 가장 많은 컷에서 입는 옷으로 그려줘.
+
+정면 전신으로 얼굴이 잘 보이는 자연스러운 자세로 그려줘.
+머리부터 신발 끝까지 잘리지 않게 하고,
+배경은 단순하고 밝게 해줘.
+
+한 장에 M02 한 명, 한 가지 자세만 넣어줘.
+설명 글자, 이름표, 말풍선 없이 실제 그림을 만들어줘.`},
+p18b:{t:'번외 조연(M03) 기준 이미지 만들기',d:'주인공이 2명이면 건너뛰세요. 인물이 더 있을 때만 해요. 앞의 두 그림을 함께 붙여서 화풍을 맞춰요.',im:'M03',at:['M01','M02'],n:['p09','p16'],x:`현재 대화의 A01(기본 뼈대)과 A03(그림 기준 문서)을 바탕으로
+M03의 실제 이름과 외형을 사용해 조연 기준 이미지를 한 장 생성해줘.
+
+첨부한 M01과 M02 이미지는 같은 작품의 화풍 참고용이야.
+선의 굵기, 채색, 명암은 맞추되 두 사람의 얼굴과 옷을 복제하지 마.
+
+M03 고유의 얼굴, 머리, 체형, 의상, 색, 신발, 소품은
+A03에서 정한 기준을 유지해줘.
+옷차림이 여러 벌이면 가장 많은 컷에서 입는 옷으로 그려줘.
+
+정면 전신으로 얼굴이 잘 보이는 자연스러운 자세로 그려줘.
+머리부터 신발 끝까지 잘리지 않게 하고,
+배경은 단순하고 밝게 해줘.
+
+한 장에 M03 한 명, 한 가지 자세만 넣어줘.
+설명 글자, 이름표, 말풍선 없이 실제 그림을 만들어줘.`},
+p19:{t:'A03 그림 기준 문서 확정하기',d:'완성한 인물 그림을 보고 기준을 다시 정리해요. 그림을 새로 그리지는 않아요.',doc:'A03',at:['M01','M02','M03','B01'],n:['p09','p16'],x:`첨부한 이미지를 각각 M01과 M02(조연이 있으면 M03까지)의 확정 기준 이미지로 사용해
+A03 그림 기준 문서를 정리해줘.
+
+A01에 있는 인물의 실제 이름을 사용하고,
+역할·성격·관계·말투는 그대로 유지해줘.
+
+각 기준 이미지에서 눈에 보이는 얼굴, 머리, 체형,
+의상, 색, 신발, 소품을 인물별 표로 정리해줘.
+이미지에서 확인되지 않는 특징은 임의로 추가하지 마.
+
+별도로 첨부한 화풍 참고 이미지를 바탕으로
+공통 화풍, 선의 굵기, 채색, 명암을 표로 정리해줘.
+화풍 참고 이미지의 얼굴이나 의상을 인물에게 복제하지 마.
+
+이후 컷 제작에서는 이 기준 이미지의 인물을 사용하고,
+이름이나 외형을 새로 정하지 않도록 유지 규칙도 적어줘.
+자세·표정·시선은 콘티에 맞게 바꾸되 같은 인물로 보여야 해.
+이미 정한 과거·외출 의상은 해당 장면에만 적용해줘.
+
+완성한 A03은 다음 순서로 구성해줘.
+1. 확정 기준 이미지와 용도
+2. 인물별 외형 기준표(조연이 있으면 M03 포함)
+3. 공통 화풍 기준표
+4. 이후 컷 제작의 유지 규칙
+
+새 그림을 생성하는 것이 아니라,
+확정한 이미지를 바탕으로 그림 기준 문서를 작성해줘.`},
+p20:{t:'A04 배경 기준 문서 만들기',d:'장소마다 배치, 물건, 색, 빛을 글로 먼저 정해요.',doc:'A04',n:['p07','p13','p19'],x:`A01(창작기초문서)과 A02(콘티)에서 정한 {모든D}을 이미지로 만들 A04 배경 기준으로 정리해줘
+
+각 배경의 공간 배치, 주요 물건, 색, 빛, 카메라 위치를 써줘
+A03(그림기준 문서)의 캐릭터 화풍, 확정 캐릭터와 어울리게 정하고 새 장소를 추가하지 않는다
+같은 장소의 두 구역이라면 서로 이어지는 표식을 남겨줘`},
+p21:{t:'배경 이미지 만들기',d:'인물 없이 장소만 그려요. 장소마다 한 장씩 만들어요.',n:['p20'],x:`A01(창작기초문서)과 A02(콘티)에서 정한 {D}을 사용해
+A04에 넣을 배경 기준 이미지를 한 장 생성해줘.
+{이음}
+{D}의 공간 배치, 주요 물건, 색, 빛을 반영하고,
+공간 구조가 잘 보이는 카메라 위치로 그려줘.
+
+화풍은 A03(그림기준 문서)의 확정 캐릭터와 어울리게 맞춰줘.
+기존에 정한 장소와 소품을 사용하고 새 장소는 추가하지 마.
+다른 배경 구역과 이어지는 공간이라면
+문, 창문, 바닥 등 연결을 알아볼 수 있는 표식을 유지해줘.
+
+인물 없이 배경만 그리고,
+설명 글자, 이름표, 말풍선은 넣지 마.
+
+지금은 {D}만 실제 이미지 한 장으로 만들어줘.
+다른 배경은 아직 생성하지 마.`},
+p23:{t:'컷별 이미지 제작 프롬프트 만들기',d:'콘티, 인물, 배경을 하나로 이어요. 답을 붙여 넣으면 12컷에 저절로 나눠 담아요.',n:['p13','p15','p19','p20'],f:'rows',x:`현재 대화의 A02(콘티), A03(캐릭터·이미지 시트),
+A04(배경 기준)를 모두 읽고 연결해서
+C01~C12의 이미지 제작 프롬프트를 만들어줘.
+
+각 행에 다음 내용을 넣어 표로 정리해줘.
+컷 번호 / 해당 사건 / 참고할 배경 이미지 /
+인물 ID와 실제 이름 / 배경 ID /
+구도 / 동작 / 감정 / 대사
+
+인물의 이름·외형·의상·색·소품과 장소의 구조는
+확정 기준을 그대로 유지해줘.
+이전 자료와 수정본이 다르면 내가 마지막으로 확정한 내용을 따라줘.
+확인되지 않는 내용은 임의로 만들지 말고 표시해줘.
+
+각 컷은 공통 그림 기준과 해당 행을 함께 사용하면
+바로 이미지로 제작할 수 있는 명령문으로 작성해줘.
+
+결과는 파일 링크만 주지 말고,
+이 채팅에서 바로 읽고 복사할 수 있도록 보여줘.
+
+지금은 프롬프트만 작성하고 이미지는 생성하지 마.
+이후 내가 “C01 그려줘”처럼 컷 번호를 지정하면,
+그 컷의 기준 이미지와 프롬프트를 사용해
+실제 이미지 한 장을 생성해줘.`},
+p36:{t:'웹툰에 바로 넣을 대사 데이터 만들기',d:'답을 붙여 넣으면 말풍선이 12컷에 저절로 들어가요.',f:'json',n:['p15'],x:`A01의 제목과 P15 대사표의 대사를 사용해 편집기에 붙일 JSON만 출력해줘.
+형식은 {"title":"내 작품 제목","panels":[{"id":"C01","dialogues":[{"speaker":"화자 이름","text":"대사","position":"left"},{"speaker":"화자 이름","text":"대사","position":"right"}]}]} 이다.
+panels에는 C01~C12 열두 항목을 넣는다. 대사표의 대사를 빠뜨리거나 줄이거나 바꾸지 말고 말하는 순서대로 모두 넣는다.
+침묵인 컷은 "dialogues":[] 로 둔다. position은 left/right/narration 중 고른다.
+속마음은 speaker를 "이름 속마음"으로, 내레이션은 speaker를 "내레이션", position을 "narration"으로 쓴다.
+실제 이름과 이야기를 유지하고 코드 블록 밖 설명은 쓰지 마.`},
+p37:{t:'내 웹툰의 표지 이미지 만들기',d:'두 사람의 관계가 보이는 세로 그림이에요. 제목은 마지막에 앱이 넣어 줘요.',im:'COVER',at:['M01','M02','D01','B01'],n:['p09','p19'],x:`A01의 작품 분위기와 두 인물의 관계를 보여주는 세로 표지 이미지 한장을 생성해줘
+첨부한 M01/M02 인물과 D01에 어울리는 배경을 사용한다.
+확정외형과 화풍을 유지하고 두 인물의 관계가 드러나도록 해줘
+제목은 편집기에서 넣으므로 위쪽의 여백을 남기고 글자, 말풍선을 그리지마`},
+cut:{x:`A02 콘티와 이미지 제작표에서 {C} 행을 읽고,
+그 장면을 실제 웹툰 이미지 한 장으로 생성해줘.
+
+첨부한 {인물}는 캐릭터 기준,
+{D}은 배경 기준, B01은 화풍 기준으로 사용해줘.
+
+{C}에 등장하는 인물만 그리고,
+확정된 얼굴, 머리, 의상, 소품을 유지해줘.
+배경의 공간 구조와 물건 배치도 유지해줘.
+
+{C}에 정한 구도, 동작, 감정, 조명을 적용하고,
+새로운 인물이나 사건, 소품을 임의로 추가하지 마.
+
+대사를 나중에 넣을 여백을 남기되,
+대사, 자막, 말풍선은 그리지 마.
+
+{C} 행이나 필요한 기준 자료를 확인할 수 없다면,
+내용을 추측해서 생성하지 말고 빠진 자료를 알려줘.`},
+restyle:{x:`방금 생성한 {C} 이미지를 첨부한 B01 화풍에 맞게 수정해줘.
+[유지할 내용]
+인물의 외형, 의상, 표정, 위치와 구도,
+소품과 배경의 구조를 유지해줘.
+[윤곽선]
+B01처럼 가늘고 매끄러운 선으로 그려줘.
+얼굴, 머리카락, 손, 옷의 외곽선이 굵어지지 않게 해줘.
+속도선과 놀람 표시도 가늘게 정리해줘.
+[색과 채색]
+B01처럼 맑고 선명한 색감과 깔끔한 2D 채색을 적용해줘.
+채도를 낮추거나 회색빛이 돌게 하지 마.
+기존 의상과 배경의 고유색은 유지하고,
+과도한 그림자나 거친 질감으로 색이 탁해지지 않게 해줘.
+[참고 이미지의 역할]
+B01은 선과 색, 채색 방식만 참고해줘.
+B01 속 인물이나 의상, 배경은 가져오지 마.
+대사를 넣을 여백은 남기되, 글자와 말풍선은 그리지 마.`},
+fix:{x:`방금 생성한 {C} 이미지에서 아래 내용만 수정해줘.
+
+[고칠 내용]
+{고칠 점}
+
+[유지할 내용]
+고칠 내용 말고는 인물의 얼굴, 머리, 의상, 소품과
+배경의 구조, 구도, 화풍을 그대로 유지해줘.
+새로운 인물이나 사건, 소품은 추가하지 마.
+대사를 넣을 여백은 남기되, 글자와 말풍선은 그리지 마.`}
+};
+const STEPS=[
+ {t:'이야기 정하기',i:['p01','p02','p03','p04','p05','p06','p07','p08','px','p09']},
+ {t:'12컷 콘티',i:['p10','p11','p12','p13','p14','p15']},
+ {t:'인물 만들기',i:['p16','p17','p18','p18b','p19']},
+ {t:'배경 만들기',i:['p20','p21']},
+ {t:'컷 그리기',i:['p23','cuts']},
+ {t:'완성하기',i:['p36','p37','fin']}];
+P.cuts={t:'12컷 그리기',d:'한 컷씩 그려요. 기준 그림을 함께 붙이면 같은 인물로 이어져요.'};
+P.fin={t:'말풍선 넣고 완성하기',d:'말풍선은 손으로 끌어서 옮길 수 있어요. 다 되면 긴 웹툰 한 장으로 저장하세요.'};
+const DOCN={p01:'내가 고른 이야기',p02:'중심 콘셉트',p03:'작품 설정',p04:'후킹 문장과 방향',p05:'3막 시놉시스',p06:'캐릭터 프로필',p07:'배경과 세계관',p08:'사건·행동·감정의 흐름',px:'깊게 표현한 장면',p09:'A01 창작 기준 문서',p11:'시작·전개·결말 구성',p12:'12문장 줄거리',p13:'A02 콘티 표',p14:'컷 제작 목록',p15:'대사표',p16:'A03 그림 기준',p19:'A03 그림 기준 문서',p20:'A04 배경 기준 문서'};
+
+const NUM={p18b:'P18-1',p21:'P21~22',cuts:'P24~35',px:'번외',fin:'마무리'};
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CN=[...Array(12)].map((_,i)=>'C'+String(i+1).padStart(2,'0'));
+const blank=()=>({v:1,title:'',genre:'',material:'',mood:'',style:'디즈니풍 2D 애니메이션',names:{M01:'',M02:'',M03:''},bgs:[{id:'D01',name:''},{id:'D02',name:''}],deep:['','',''],c2:{},w:{},v:{},ans:{},edit:{},img:{},lines:[],cur:'p01',cc:0,cd:'D01',
+ cuts:CN.map(()=>({desc:'',fix:'',who:{M01:true,M02:true},bg:[],imgs:[],pick:0,size:'big',gap:60,b:[]})),cover:{on:true,gap:60,b:[]},bgc:'#ffffff'});
+let S=blank(),I={},db=null,sel=null,saveT=0;
+
+/* ---------- 저장 ---------- */
+const open_=()=>new Promise((ok,no)=>{const r=indexedDB.open('w12',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(m,f)=>new Promise((ok,no)=>{const t=db.transaction('kv',m),s=t.objectStore('kv'),r=f(s);t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)});
+function save(){clearTimeout(saveT);$('#sv').textContent='저장하는 중';saveT=setTimeout(flush,350)}
+async function flush(){if(!db){$('#sv').textContent='자동 저장이 안 돼요. 「작품 저장」을 눌러 주세요';return}
+ try{await tx('readwrite',s=>s.put(JSON.stringify(S),'state'));$('#sv').textContent='자동 저장됨'}catch(e){$('#sv').textContent='저장 공간이 부족해요. 「작품 저장」을 눌러 주세요'}}
+async function putImg(d){const id='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);I[id]=d;if(db)try{await tx('readwrite',s=>s.put(d,id))}catch(e){toast('그림을 자동 저장하지 못했어요. 「작품 저장」을 눌러 주세요')}return id}
+async function delImg(id){delete I[id];if(db)try{await tx('readwrite',s=>s.delete(id))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2800)}
+function ask(msg,yes,no='그만두기'){return new Promise(ok=>{const d=el(`<dialog><p>${esc(msg)}</p><div class="row"><button class="b" value="n">${no}</button><button class="b go" value="y">${yes}</button></div></dialog>`);document.body.append(d);d.addEventListener('click',e=>{if(e.target.value){d.close(e.target.value)}});d.addEventListener('close',()=>{ok(d.returnValue==='y');d.remove()});d.showModal()})}
+function down(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
+const fname=()=>(S.title||'나의 12컷 웹툰').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'나의 12컷 웹툰';
+
+/* ---------- 프롬프트 ---------- */
+const josa=t=>t.replace(/((?:D|M)0(\d))(은|는|을|를|이|가)(?=[\s,])/g,(m,a,n,j)=>{const b='013678'.includes(n);return a+({은:b?'은':'는',는:b?'은':'는',을:b?'을':'를',를:b?'을':'를',이:b?'이':'가',가:b?'이':'가'})[j]});
+const cutN=()=>CN[S.cc],cut=()=>S.cuts[S.cc];
+function prompt_(k){let t=S.edit[k]??P[k].x;const c=cut();
+ if(k==='p01'){const a=[S.genre,S.material,S.mood];if(a.some(Boolean))t+=`\n\n위 세 가지에 대한 내 답이야. 다시 묻지 말고 내 취향을 정리해 줘.\n1. ${a[0]||'아직 못 정했어. 제안해 줘.'}\n2. ${a[1]||'아직 못 정했어. 제안해 줘.'}\n3. ${a[2]||'아직 못 정했어. 제안해 줘.'}`}
+ if(k==='p02'){const c2=S.c2,L=[['장르',S.genre],['중심 소재',S.material],['전체 분위기',S.mood],['핵심 감정',c2.feel],['두 인물의 관계',c2.rel],...Q2.map((q,i)=>[q,c2['q'+i]])].filter(a=>(a[1]||'').trim());if(L.length)t+='\n\n[내가 체크한 것]\n아래 내용은 그대로 반영하고, 여기에 없는 항목은 네가 제안해 줘.\n'+L.map(a=>`- ${a[0]}: ${a[1].trim()}`).join('\n')}
+ if(WR[k]){const v=S.w[k]||{},a=WR[k].filter(q=>(v[q]||'').trim());if(a.length)t+='\n\n[내가 정한 것]\n아래 내용은 그대로 반영하고, 여기에 없는 항목은 네가 제안해 줘.\n'+a.map(q=>`- ${q}: ${v[q].trim()}`).join('\n')}
+ if(k==='px')['[장면 입력]','[감정 입력]','[내용 입력]'].forEach((x,i)=>{if(S.deep[i])t=t.replace(x,()=>S.deep[i])});
+ t=t.replaceAll('{화풍}',()=>S.style||'디즈니풍 2D 애니메이션').replaceAll('{모든D}',S.bgs.map(b=>b.id).join(', '));
+ if(k==='p21'){t=t.replace('{이음}',S.cd==='D01'?'':'\nB01은 화풍 참고, D01은 공간 구조 참고로 사용해줘.\n{D}이 다른 장소이면 그 설정을 따르고, 다른 구역이라면 구조가 이어지게 그려줘.\n').replaceAll('{D}',S.cd);const b=S.bgs.find(b=>b.id===S.cd);if(b&&b.name)t=t.replace(S.cd+'을 사용해',()=>`${S.cd}(${b.name})을 사용해`)}
+ if(['cut','fix','restyle'].includes(k)){const w=['M01','M02','M03'].filter(m=>c.who[m]);
+  if(k==='cut'){if(!w.length)t=t.replace('첨부한 {인물}는 캐릭터 기준,\n','');if(!c.bg.length)t=t.replace('{D}은 배경 기준, ','').replace('{D}은 배경 기준,','');t=t.replaceAll('{인물}',w.join('·')).replaceAll('{D}',c.bg.join('·'))}
+  t=t.replaceAll('{고칠 점}',()=>c.fix.trim()||'(고칠 점을 적어 주세요)').replaceAll('{C}',cutN());
+  if(k==='cut'&&c.desc.trim())t+=`\n\n[${cutN()} 내용]\n${c.desc.trim()}`}
+ if(S.names.M03&&!['p01','p17','p18','p18b','p21','p36','fix','restyle'].includes(k))t+=`\n\n[조연]\nM03: ${S.names.M03.trim()}\n주인공 M01, 상대 인물 M02 외에 조연 M03을 함께 다뤄줘.`+(k==='cut'?' 이 컷 내용에 M03이 있을 때만 그려줘.':'')
+ return josa(t)}
+function docs(k){const o=[],n=[];if(S.title)n.push('작품 제목: '+S.title);for(const m of['M01','M02','M03'])if(S.names[m])n.push(`${m}: ${S.names[m]}`);S.bgs.forEach(b=>b.name&&n.push(`${b.id}: ${b.name}`));
+ if(n.length)o.push('[확정한 이름]\n'+n.join('\n'));
+ const need=k==='cut'?['p19']:(P[k].n||[]);
+ for(let d of need){if(d==='p19'&&!S.ans.p19)d='p16';if(S.ans[d]&&S.ans[d].trim())o.push(`[${DOCN[d]||P[d].t}]\n${S.ans[d].trim()}`)}
+ if(k!=='p01'&&k!=='p02'&&!S.ans.p01&&(S.genre||S.material)&&need.includes('p01'))o.push(`[내가 고른 이야기]\n${[S.genre,S.material,S.mood].filter(Boolean).join('\n')}`);
+ return o.length?'\n\n----------\n아래는 내가 확정한 기준이야. 이 내용을 먼저 읽고 그대로 유지해줘.\n\n'+o.join('\n\n'):''}
+async function copy(t,m='복사했어요. AI 대화창에 붙여 넣으세요 (Ctrl+V)'){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=el('<textarea style="position:fixed;opacity:0"></textarea>');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}toast(ok?m:'복사가 안 됐어요. 프롬프트를 펼쳐서 직접 복사해 주세요');return ok}
+
+/* ---------- 그림 ---------- */
+const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('img'));i.src=u});
+async function intake(f){if(!f||!/^image\//.test(f.type)){toast('그림 파일만 넣을 수 있어요 (PNG, JPG)');return null}
+ const u=URL.createObjectURL(f);try{const i=await load(u),k=Math.min(1,1800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);return await putImg(c.toDataURL('image/jpeg',.93))}catch(e){toast('이 그림은 열리지 않아요. PNG나 JPG로 바꿔서 넣어 주세요');return null}finally{URL.revokeObjectURL(u)}}
+async function setRef(k,f){const id=await intake(f);if(!id)return;const old=S.img[k];S.img[k]=id;if(old)delImg(old);save();toast('그림을 넣었어요');draw()}
+async function addCut(fs){const i=S.cc;for(const f of fs){const id=await intake(f);if(id){const c=S.cuts[i];c.imgs.push(id);c.pick=c.imgs.length-1}}save();draw()}
+const dataBlob=async u=>{const i=await load(u),c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);return new Promise(r=>c.toBlob(r,'image/png'))};
+let dropFn=null;
+function dropBox(id,label,fn){dropFn=fn;const d=el(`<button type="button" class="drop">${id&&I[id]?`<img src="${I[id]}" alt="${esc(label)}">`:`<span>${label}<br><span class="hint">눌러서 고르거나, 끌어다 놓거나, 복사한 그림을 Ctrl+V로 붙여 넣으세요</span></span>`}</button>`),f=el('<input type="file" accept="image/*" multiple hidden>');
+ d.onclick=()=>f.click();f.onchange=()=>fn([...f.files]);d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');fn([...e.dataTransfer.files])};d.after(f);const w=el('<div></div>');w.append(d,f);return w}
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].filter(f=>/^image\//.test(f.type));if(f.length&&dropFn&&!e.clipboardData.getData('text/plain')){e.preventDefault();dropFn(f)}});
+const RN={B01:'화풍 그림',M01:'주인공',M02:'상대 인물',M03:'조연'};
+const refName=k=>RN[k]?`${k} ${S.names[k]||RN[k]}`:`${k} ${S.bgs.find(b=>b.id===k)?.name||'배경'}`;
+function attach(keys){if(!keys.length)return null;const w=el('<div><p>프롬프트와 함께 아래 그림도 AI 대화창에 붙여 주세요.</p><div class="at"></div></div>'),g=$('.at',w);
+ for(const k of keys){const id=S.img[k],d=el(`<div>${id?`<img src="${I[id]}" alt="${esc(refName(k))}">`:`<span class="no">아직 없어요</span>`}<b>${esc(refName(k))}</b><div class="row"></div></div>`),r=$('.row',d);
+  if(id){const a=el('<button class="b s sil">복사</button>'),b=el('<button class="b s sil">받기</button>');a.onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':dataBlob(I[id])})]);toast(`${k} 그림을 복사했어요. 대화창에 붙여 넣으세요`)}catch(e){toast('그림 복사가 안 돼요. 「받기」로 내려받아 올려 주세요')}};b.onclick=async()=>down(await dataBlob(I[id]),`${k}.png`);r.append(a,b)}
+  else if(k==='B01'){const a=el('<button class="b s">넣으러 가기</button>');a.onclick=()=>go('p16');r.append(a)}
+  else{const a=el('<button class="b s">만들러 가기</button>');a.onclick=()=>{if(k[0]==='D'){S.cd=k;go('p21')}else go(k==='M01'?'p17':k==='M03'?'p18b':'p18')};r.append(a)}
+  g.append(d)}return w}
+
+/* ---------- AI 답 나누기 ---------- */
+function rows(t){const o={};let h=null,cur=null;const add=(c,s)=>{if(s.trim())(o[c]=o[c]||[]).push(s.trim())};
+ for(const raw of t.split(/\r?\n/)){const l=raw.replace(/<br\s*\/?>/g,' ');
+  if(/\t/.test(l)||/^\s*\|/.test(l)||(l.match(/\|/g)||[]).length>2){let c=l.split(/\t|\|/).map(s=>s.replace(/\*\*/g,'').trim());if(/^\s*\|/.test(l))c=c.slice(1);if(/\|\s*$/.test(l))c.pop();if(c.every(s=>/^:?-*:?$/.test(s)))continue;
+   const m=/^C(0[1-9]|1[0-2])(?!\d)/.exec(c[0]);if(m){cur=null;c.forEach((s,i)=>{if(s)add('C'+m[1],i&&h&&h[i]?`${h[i]}: ${s}`:s)})}else if(/컷/.test(c[0])){h=c;cur=null}else cur=null;continue}
+  const n=/컷 ?번호\s*:?\s*\**\s*C(0[1-9]|1[0-2])(?!\d)/.exec(l),m=/^[\s#>*\-•\[(\d.]*C(0[1-9]|1[0-2])(?!\d|\s*[~～∼\-–]\s*C)/.exec(l);
+  if(n)cur='C'+n[1];else if(m)cur='C'+m[1];else if(/^#+\s/.test(l))cur=null;
+  if(cur)add(cur,l.replace(/\*\*/g,'').replace(/^#+\s*/,''))}
+ return Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v.join('\n')]))}
+function fillRows(){const r=rows(S.ans.p23||''),k=Object.keys(r);k.forEach(id=>{const c=S.cuts[CN.indexOf(id)];c.desc=r[id];const L=r[id].split('\n'),pl=L.filter(l=>/인물/.test(l)&&/M0[123]/.test(l)&&/ID|이름|^인물/.test(l)),pt=(pl.length?pl.join(' '):r[id]);
+  const has=m=>pt.includes(m)||(!pl.length&&S.names[m]&&pt.includes(S.names[m]));if(has('M01')||has('M02')||has('M03'))c.who={M01:has('M01'),M02:has('M02'),M03:has('M03')};
+  const bl=L.filter(l=>/배경|장소|공간/.test(l)&&/D0\d/.test(l)),bt=bl.length?bl.join(' '):r[id];c.bg=[...new Set(bt.match(/D0\d/g)||[])].filter(d=>S.bgs.some(b=>b.id===d)).slice(0,3)});return k.length}
+const kindOf=s=>/침묵|없음/.test(s)?'':/속마음|독백|생각/.test(s)?'think':/내레이션|나레이션|narr/i.test(s)?'nar':'say';
+const unq=s=>s.replace(/^[\s“”"'‘’]+|[\s“”"'‘’]+$/g,'');
+function readLines(t){const o=[];let h=null;for(const l of t.split(/\r?\n/)){if(!/\t|\|/.test(l)){if(o.length&&!l.trim())h=null;continue}let c=l.split(/\t|\|/).map(s=>s.replace(/\*\*|<br\s*\/?>/g,'').trim());if(/^\s*\|/.test(l))c=c.slice(1);if(/\|\s*$/.test(l))c.pop();
+  if(/컷/.test(c[0])){const w=c.findIndex(x=>/화자|인물/.test(x)),k=c.findIndex(x=>/종류|구분/.test(x)),s=c.findIndex(x=>/문장|대사/.test(x));h=(w>0&&s>0&&!c.some(x=>/장면|배경|동작/.test(x)))?{w,k,s}:null;continue}
+  const m=/^C(0[1-9]|1[0-2])(?!\d)/.exec(c[0]);if(!m||!h)continue;const who=c[h.w]||'',kd=(h.k>0?c[h.k]:'')+' '+(h.k>0?'':who),tx=unq(c[h.s]||'');const k=kindOf(kd);if(!tx||/^(대사 )?없음|^[—\-–]+$/.test(tx)||(h.k>0&&/침묵/.test(kd)))continue;
+  o.push({c:'C'+m[1],who:who.replace(/M0[123]\s*/,'').replace(/\s*(속마음|내레이션|나레이션)/,'').replace(/^[—\-–]$/,'').trim(),k:k||'say',t:tx})}return o}
+function readJson(t){let a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)return null;const s=t.slice(a,b+1);let j=null;for(const x of[s,s.replace(/[“”]/g,'"').replace(/\\([_\[\]{}])/g,'$1').replace(/,\s*([}\]])/g,'$1')]){try{j=JSON.parse(x);break}catch(e){}}
+ if(!j||!Array.isArray(j.panels))return null;const o=[];for(const p of j.panels){const m=/C(0[1-9]|1[0-2])/.exec(p.id||'');if(!m)continue;const ds=Array.isArray(p.dialogues)?p.dialogues:[p];for(const d of ds){const tx=unq(String(d.text||d.line||''));if(!tx)continue;const sp=String(d.speaker||p.speaker||''),pos=d.position||p.position||'';o.push({c:'C'+m[1],who:sp.replace(/\s*(속마음|내레이션|나레이션)/,'').trim(),k:/narr/i.test(pos)&&!/속마음/.test(sp)?'nar':kindOf(sp)||'say',t:tx,pos})}}
+ return{title:typeof j.title==='string'?j.title:'',lines:o}}
+
+/* ---------- 화면 ---------- */
+const isDone=k=>k==='p17'?!!S.img.M01:k==='p18'?!!S.img.M02:k==='p18b'?!!S.img.M03:k==='p21'?S.bgs.every(b=>S.img[b.id]):k==='cuts'?S.cuts.every(c=>c.imgs.length):k==='p37'?!!S.img.COVER:k==='fin'?!!S.fin:!!(S.ans[k]||'').trim();
+const ORDER=STEPS.flatMap(s=>s.i);
+const has3=()=>!!((S.names.M03||'').trim()||S.img.M03);
+const shown=k=>k!=='p18b'||has3();
+function go(k){S.cur=k;sel=null;save();draw();$('main').scrollTop=0;$('nav .on')?.scrollIntoView({block:'nearest'})}
+const lab=k=>NUM[k]||k.toUpperCase();
+const linked=k=>!!P[k]&&!['cut','restyle','fix','fin'].includes(k);
+const PIC={p17:['M01'],p18:['M02'],p18b:['M03'],p37:['COVER']};
+const hasPic=k=>k==='cuts'?S.cuts.some(c=>c.imgs.length):k==='p21'?S.bgs.some(b=>S.img[b.id]):!!PIC[k]?.some(i=>S.img[i]);
+const has=k=>!!(S.ans[k]||'').trim()||hasPic(k);
+const src=()=>S.src||'p13';
+const follow=k=>linked(k)&&k!==src();
+const sig=t=>{t=(t||'').replace(/\s/g,'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return t?t.length+':'+h:''};
+const isReq=(k,t)=>{const v=(t||'').replace(/\s/g,''),h=prompt_(k).replace(/\s/g,'').slice(0,40);return !!h&&(v.startsWith(h)||v.startsWith('내이야기가바뀌었어.'))};
+const story=()=>{if(src()==='note')return S.note?.t||'';const k=src(),t=(S.ans[k]||'').trim();return t&&!isReq(k,t)?t:''};
+// 인물 기준 그림은 그 인물의 모습(P16 그림 기준표의 해당 열)이 바뀔 때만 확인을 부탁한다
+const LOOK={p17:'M01',p18:'M02',p18b:'M03'};
+const look=k=>{let col=-1;const out=[];for(const line of (S.ans.p16||'').split('\n')){const c=line.split('|').map(v=>v.trim());if(c.length<3){if(col>=0&&out.length)break;continue}const at=c.findIndex(v=>v.startsWith(LOOK[k]));if(col<0){col=at;continue}if(c[col]&&!/^-+$/.test(c[col]))out.push(c[1]+':'+c[col])}return sig(out.join('\n'))};
+const byLook=k=>!!LOOK[k]&&hasPic(k)&&!!look(k);
+const stale=k=>byLook(k)?!!S.look?.[k]&&S.look[k]!==look(k):follow(k)&&has(k)&&!!story()&&!!S.base?.[k]&&S.base[k]!==sig(story());
+function baseline(){S.base??={};S.look??={};for(const k in LOOK){if(!hasPic(k))delete S.look[k];else if(!S.look[k]&&look(k))S.look[k]=look(k)}const h=sig(story());if(h)for(const k of ORDER)if(follow(k)&&has(k)&&!S.base[k])S.base[k]=h}
+const srcName=()=>{const k=src()==='note'?S.note.k:src();return `${lab(k)} ${P[k].t}${src()==='note'?'에서 적은 바뀐 내용':''}`};
+const bulkList=()=>story()?ORDER.filter(k=>follow(k)&&shown(k)&&(S.ans[k]||'').trim()&&(stale(k)||isReq(k,S.ans[k]))):[];
+function bulkBox(){const list=bulkList(),undo=S.lastBulk;if(!list.length&&!undo)return null;
+ const x=el(`<div class="sync bulk" style="margin-bottom:12px"><b>한 번에 모두 고치기</b>${list.length?`<p style="margin:6px 0">고칠 칸 ${list.length}개: ${list.map(k=>esc(lab(k))).join(', ')}<br>① 요청문을 복사해 ChatGPT에 보내고 ② 받은 답을 아래 칸에 붙여 넣은 뒤 ③ 「모두 적용」을 누르세요.</p><div class="row"><button type="button" class="b go c1">① 요청문 복사</button></div><textarea rows="4" style="width:100%;box-sizing:border-box;font:inherit;padding:8px;margin-top:8px" aria-label="한 번에 받은 답" placeholder="② ChatGPT의 답을 여기에 붙여 넣으세요"></textarea><div class="row" style="margin-top:8px"><button type="button" class="b go c2">③ 모두 적용</button></div>`:''}${undo?'<div class="row" style="margin-top:8px"><button type="button" class="b s c3 sil">방금 한 번에 고친 것 되돌리기</button></div>':''}</div>`);
+ const c1=x.querySelector('.c1'),c2=x.querySelector('.c2'),c3=x.querySelector('.c3'),t=x.querySelector('textarea');
+ if(c1)c1.onclick=()=>{S.bulkSig=sig(story());save();copy(`내 이야기가 바뀌었어. 아래 [바뀐 글]이 기준이야.\n아래 [고칠 칸]을 [바뀐 글]에 맞게 모두 다시 써줘.\n\n[규칙]\n- [바뀐 글]과 다른 내용은 무조건 [바뀐 글]을 따라줘.\n- [바뀐 글]에 없는 사건이나 인물은 새로 만들지 마.\n- [지금 칸]에 내가 직접 정한 문장이 있고 [바뀐 글]과 어긋나지 않으면 그대로 살려줘.\n- 질문하지 말고 바로 써줘.\n\n[답하는 형식]\n답 전체를 코드 블록 하나에 담아줘. 칸마다 첫 줄에 [[칸 이름]] 표시를 그대로 쓰고 그 아래에 고친 글만 써줘. 마지막 줄에는 반드시 [[끝]] 이라고 써줘.\n\n[바뀐 글: ${srcName()}]\n${story()}\n\n[고칠 칸]\n`+list.map(k=>`\n[[칸 ${k}]]\n(이 칸에서 할 일: ${P[k].t})\n${prompt_(k)}\n[지금 칸]\n${S.ans[k].trim()}`).join('\n'),'요청문을 복사했어요. ChatGPT에 붙여 넣고 답을 받아 오세요')};
+ if(c2)c2.onclick=()=>{const raw=t.value.replace(/^\s*```.*$/gm,'');if(!raw.trim())return toast('ChatGPT의 답을 먼저 붙여 넣어 주세요');
+  if(S.bulkSig&&S.bulkSig!==sig(story()))return alert('요청문을 복사한 뒤에 기준 글이 바뀌었어요.\n①부터 다시 해 주세요. 아무것도 바꾸지 않았어요.');
+  const parts=raw.split(/\[\[\s*(?:칸\s*)?([A-Za-z0-9_]+|끝)\s*\]\]/),got={};let ended=false,dup=false,last=null;
+  for(let i=1;i<parts.length;i+=2){const id=parts[i].toLowerCase(),body=parts[i+1].trim();if(id==='끝'){ended=true;break}if(id in got)dup=true;got[id]=body;last=id}
+  if(dup)return alert('같은 칸이 두 번 들어 있어요. ChatGPT에 다시 받아 주세요.\n아무것도 바꾸지 않았어요.');
+  if(!ended&&last)delete got[last];
+  const ok=list.filter(k=>got[k]&&!isReq(k,got[k]));
+  if(!ok.length)return alert('넣을 수 있는 칸을 찾지 못했어요. ①에서 복사한 요청문을 보내고 받은 답인지 확인해 주세요.\n아무것도 바꾸지 않았어요.');
+  const rest=list.filter(k=>!ok.includes(k));
+  if(!confirm(`${ok.length}개 칸을 바꿔요: ${ok.map(lab).join(', ')}${rest.length?`\n남는 칸: ${rest.map(lab).join(', ')} (적용한 뒤 다시 한 번 하면 돼요)`:''}\n\n바꿀까요?`))return;
+  S.lastBulk={};for(const k of ok){S.lastBulk[k]={v:S.ans[k],b:S.base?.[k]};const h=((S.hist??={})[k]??=[]);h.push(S.ans[k]);if(h.length>10)h.shift();S.ans[k]=got[k];(S.base??={})[k]=sig(story())}
+  save();draw();toast(`${ok.length}개 칸을 고쳤어요`)};
+ if(c3)c3.onclick=()=>{for(const[k,o]of Object.entries(S.lastBulk)){S.ans[k]=o.v;if(o.b!==undefined)S.base[k]=o.b}delete S.lastBulk;save();draw();toast('되돌렸어요')};
+ return x}
+function noteBox(w,k){const i=ORDER.indexOf(k);if(linked(k)&&i<=ORDER.indexOf('p15'))return;
+ const x=el('<div class="sync" style="margin-top:16px"><b>이 단계에서 사건이나 결말을 바꾸고 싶나요?</b><p style="margin:6px 0">바뀐 내용을 적고 단추를 누르면, 앞서 쓴 글에 「↻ 고쳐 주세요」가 떠요.</p><textarea rows="3" style="width:100%;box-sizing:border-box;font:inherit;padding:8px" aria-label="바뀐 내용" placeholder="예: C07에서 당희가 녹화하지 않고 소리만 지른다"></textarea><div class="row" style="margin-top:8px"><button type="button" class="b s">바뀐 내용으로 다른 단계 고치기</button></div></div>'),t=x.querySelector('textarea');
+ x.querySelector('button').onclick=()=>{const v=t.value.trim();if(!v)return toast('무엇이 바뀌었는지 먼저 적어 주세요');S.note={k,t:v};lead('note');save();draw();toast('앞서 쓴 글에 「↻ 고쳐 주세요」를 표시했어요')};w.append(x)}
+function lead(k){S.base??={};S.src=k;delete S.base[k];for(const x of ORDER)if(follow(x)&&has(x))S.base[x]='!'}
+function side(){baseline();const n=$('nav');n.innerHTML=STEPS.map((s,i)=>`<h2>${i+1}. ${s.t}</h2>`+s.i.filter(shown).map(k=>`<button data-k="${k}" class="${k===S.cur?'on ':''}${isDone(k)?'ok':''}" ${k===S.cur?'aria-current="step"':''}><i title="${isDone(k)?'했어요':''}"></i><span>${lab(k)} ${esc(P[k].t)}${stale(k)?' <b class="chg">↻ '+(hasPic(k)?'그림 확인':'고쳐 주세요')+'</b>':''}</span></button>`).join('')).join('');
+ n.onclick=e=>{const b=e.target.closest('[data-k]');if(b)go(b.dataset.k)};
+ const a=$('aside'),d=S.cuts.filter(c=>c.imgs.length).length;a.innerHTML=`<h2>${d?`12컷 중 ${d}컷`:'나의 12컷'}</h2>`+S.cuts.map((c,i)=>`<button data-i="${i}" class="${i===3||i===7?'gap ':''}${S.cur==='cuts'&&S.cc===i?'cur':''}" aria-label="${CN[i]} 그리기">${c.imgs.length?`<img src="${I[c.imgs[c.pick]]||''}" alt=""><span>${CN[i]}</span>`:CN[i]}</button>`).join('');
+ a.onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.cc=+b.dataset.i;go('cuts')}};
+ $('.ti').textContent=S.title?`《${S.title}》`:'아직 제목이 없어요'}
+function draw(){side();dropFn=null;const m=$('main');m.innerHTML='';const k=S.cur,w=el(`<div class="wrap ${k==='fin'?'wide':''}"><h2><span class="num">${lab(k)}</span> ${esc(P[k].t)}</h2><p class="lead"${k==='p11'?' style="color:#d92d20;font-weight:700;font-size:21px"':''}>${esc(P[k].d)}</p>${P[k].note?`<p style="color:#007a66;font-weight:700;font-size:17px;margin:6px 0 16px">${esc(P[k].note)}</p>`:''}</div>`);m.append(w);
+ if(k==='cuts')cutView(w);else if(k==='fin')finView(w);else task(w,k);
+ noteBox(w,k);
+ if(k==='cuts'&&S.cc===11)w.append(el('<p class="sync" style="margin-top:16px;font-weight:700">와, 벌써 거의 다 오셨네요! 12칸이 다 차면 먼저 「작품 저장」을 눌러 두세요.</p>'));
+ if(hasPic(k)&&stale(k)){const x=el(`<div class="warn"><b>이야기가 바뀌었어요.</b> 이 단계의 그림이 바뀐 이야기와 맞는지 확인해 주세요. (바뀐 곳: ${byLook(k)?'P16 그림 기준의 이 인물 모습':esc(srcName())})<div class="row" style="margin-top:8px"><button type="button" class="b s">그림을 확인했어요</button></div></div>`);x.querySelector('button').onclick=()=>{S.base[k]=sig(story());if(byLook(k))S.look[k]=look(k);save();draw()};w.querySelector('.lead').after(x)}
+ if(['p01','p13','p17','cuts'].includes(k))w.querySelector('.lead').after(el('<div class="sync" style="margin-bottom:12px">이야기는 <b>어느 단계에서든</b> 수정할 수 있습니다. 다만 되도록 <b>12컷을 만들기 전에</b> 스토리를 고치고 확정하는 것을 권장합니다. 확정 이후에도 수정할 수 있으며, 변경에 영향을 받는 작업을 안내합니다.</div>'));
+ const O=ORDER.filter(shown),i=O.indexOf(k),f=el('<div class="ft"></div>'),a=el('<button class="b sil">이전으로</button>'),b=el(`<button class="b pearl">다음으로</button>`);
+ a.disabled=!i;b.disabled=i===O.length-1;a.onclick=()=>{if(k==='cuts'&&S.cc>0){S.cc--;go('cuts')}else go(O[i-1])};b.onclick=()=>{if(k==='cuts'&&S.cc<11){S.cc++;go('cuts')}else go(O[i+1])};if(k==='cuts'){if(S.cc<11)b.textContent=`다음 컷 ${CN[S.cc+1]}`;if(S.cc>0)a.textContent=`이전 컷 ${CN[S.cc-1]}`}f.append(a,b);w.append(f)}
+const sec=(t)=>{const s=el(`<section>${t?`<h3>${t}</h3>`:''}</section>`);return s};
+function bind(i,get,set,after){i.value=get()||'';i.addEventListener('input',()=>{set(i.value);save();after&&after()});return i}
+const howTo=(img,ref)=>el(`<ol class="how">${ref?'<li>아래 <b>참고 그림</b>의 <b>「복사」</b>를 눌러 ChatGPT에 먼저 붙여 넣으세요.</li>':''}<li>아래 초록색 <b>「프롬프트 복사하기」</b> 단추를 누르세요.</li><li><b>ChatGPT</b>를 열고, 글 쓰는 칸을 누른 뒤 <b>Ctrl+V</b> → <b>Enter</b></li>${img?'<li>AI가 그려 준 <b>그림을 내려받으세요.</b></li><li>이 화면의 <b>「2. 결과물 넣기」</b> 칸에 그 그림을 넣으세요.</li>':'<li>AI가 <b>써 준 답</b> 아래의 <b>복사 단추</b>를 누르세요.</li><li>이 화면의 <b>「2. 결과물 붙여 넣기」</b> 칸을 누르고 <b>Ctrl+A</b> → <b>Ctrl+V</b></li>'}</ol>`);
+function promptBox(k,opt={}){const w=el('<div></div>'),r=el('<div class="row"></div>'),a=el(`<button class="b go${opt.label?'':' pc'}">${opt.label||'프롬프트 복사하기'}</button>`);a.onclick=()=>opt.guard&&!opt.guard()?0:copy(prompt_(k));r.append(a);
+ if(docs(k)){const b=el('<button class="b">기준 문서까지 함께 복사</button>');b.onclick=()=>copy(prompt_(k)+docs(k),'프롬프트와 기준 문서를 함께 복사했어요');r.append(b)}w.append(r);
+ if(docs(k))w.append(el('<p class="hint" style="margin:9px 0 0">새 대화창을 열었거나 AI가 앞 내용을 잊었을 때는 「기준 문서까지 함께 복사」를 쓰세요.</p>'));
+ const d=el('<details style="margin-top:12px"><summary>프롬프트 펼치기 / 접기</summary><div></div></details>'),box=$('div',d);const view=()=>{box.innerHTML='';box.append(el(`<div class="pr"></div>`));$('.pr',box).textContent=prompt_(k);const e=el('<button class="b s" style="margin-top:9px">프롬프트 고치기</button>');e.onclick=()=>{box.innerHTML='';const t=bind(el('<textarea class="big" style="min-height:300px;margin-top:12px" aria-label="프롬프트 고치기"></textarea>'),()=>S.edit[k]??P[k].x,v=>{S.edit[k]=v});const q=el('<div class="row" style="margin-top:8px"></div>'),x=el('<button class="b s">다 고쳤어요</button>'),y=el('<button class="b s">처음 프롬프트로</button>');x.onclick=view;y.onclick=()=>{delete S.edit[k];save();view()};q.append(x,y);box.append(t,q)};box.append(e)};
+ d.addEventListener('toggle',()=>{if(d.open)view()});w.refresh=()=>{if(d.open&&!$('textarea',d))view()};w.append(d);return w}
+
+const Q2=['두 인물은 각각 무엇을 원하는가?','어떤 사건 때문에 이야기가 시작되는가?','서로의 바람이나 행동이 어떻게 부딪히는가?','그 행동 때문에 다음에 어떤 상황이 벌어지는가?','어떤 계기로 감정이나 생각이 달라지는가?','마지막에 어떤 선택을 하며, 무엇이 달라지는가?'];
+function check2(w,pb){const s=sec('내 콘셉트 체크하기'),row=(q,list,o,key)=>{s.append(el(`<p style="margin-bottom:2px"><b>${q}</b></p>`));const c=el('<div class="chips"></div>'),mark=()=>[...c.children].forEach(b=>{const on=(o[key]||'').split(/,\s*/).includes(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=(on?'✓ ':'')+b.dataset.v});const inp=bind(el(`<input type="text" aria-label="${q}" placeholder="${list.length?'위에서 체크하거나 직접 적어 주세요':'적고 싶으면 적어 주세요. 비워 두면 AI가 제안해요'}">`),()=>o[key],v=>{o[key]=v},()=>{pb.refresh();mark()});list.forEach(g=>{const b=el(`<button type="button" data-v="${g}">${g}</button>`);b.onclick=()=>{const a=(o[key]||'').split(/,\s*/).filter(Boolean),i=a.indexOf(g);i<0?a.push(g):a.splice(i,1);o[key]=a.join(', ');inp.value=o[key];save();mark();pb.refresh()};c.append(b)});if(list.length)s.append(c);s.append(inp,el('<div style="height:16px"></div>'));mark()};
+ s.append(el('<p class="hint">체크하거나 적은 것은 프롬프트에 함께 복사돼요.</p>'));
+ row('1. 장르',['코믹','로맨스','복수','가족','힐링','미스터리','공포','판타지','액션','성장'],S,'genre');
+ row('2. 이야기를 끝까지 이끌 중심 소재',['AI 공부','연인과의 다툼','가족 여행','직장 생활','반려동물'],S,'material');
+ row('3. 전체 분위기',['유쾌하게','달달하게','통쾌하게','따뜻하게','긴장감 있게','뭉클하게'],S,'mood');
+ row('4. 핵심 감정',['설렘','위로','용기','그리움','뿌듯함','화해'],S.c2,'feel');
+ row('5. 두 인물의 관계',['연인','부부','친구','부모와 자녀','직장 동료','선생과 제자'],S.c2,'rel');
+ Q2.forEach((q,i)=>row(q,[],S.c2,'q'+i));w.append(s)}
+/* ---------- 내가 정하기 · 답 확인하기 ---------- */
+const who2=a=>['M01','M02'].flatMap(m=>a.map(x=>`${m} ${x}`));
+const WR={
+ p03:['작품 제목','한 줄 로그라인','핵심 사건','마지막 장면',...who2(['이름','나이','직업','종족','성별','성격','원하는 것']),'두 사람의 관계','주요 장소 2~3곳'],
+ p04:['후킹 문장','독자','톤·어조·말투','주인공','사건','목표','결말'],
+ p05:['1막: 인물과 사건의 시작','2막: 주인공의 행동과 변화','3막: 주인공의 선택과 결말'],
+ p06:who2(['역할','성격','동기','부족한 점','말투','습관','외형']),
+ p07:['배경 ID와 공간 이름','시대·계절·시간대','위치와 다른 공간과의 연결','문·창문·가구·주요 소품의 배치','주요 색과 빛의 방향·분위기','두 인물이 이곳에서 겪는 사건','세계관 규칙 세 문장'],
+ p08:['핵심 사건','M01이 하는 행동','달라지는 감정','이어지는 다음 행동'],
+ p11:['시작 구간 (C01~C04)','전개 구간 (C05~C08)','결말 구간 (C09~C12)']};
+const L=s=>s.split('|');
+const VF={
+ p02:L('장르·중심 소재·전체 분위기·핵심 감정·두 인물의 관계가 정리됐나요?|두 인물이 각각 원하는 것이 보이나요?|이야기가 시작되는 사건이 있나요?|앞선 행동이 다음 상황으로 이어지나요?|마지막 선택과 달라지는 것이 있나요?|주요 인물 2명, 장소 2~3곳인가요?'),
+ p03:L('작품 제목이 있나요?|로그라인에 주인공·갈등·목표가 보이나요?|핵심 사건이 있나요?|마지막 장면에 행동과 감정 변화가 보이나요?|M01·M02 인물 표가 있나요?|주요 장소 2~3곳과 역할이 적혔나요?'),
+ p04:L('후킹 문장이 이야기 속 실제 갈등인가요?|독자|톤·어조·말투|주인공|사건|목표|결말'),
+ p05:L('1막에 갈등이 시작되는 사건이 있나요?|2막에 주인공의 행동과 변화가 있나요?|3막에서 갈등이 마무리되나요?|각 막이 네 문장 이내인가요?|내가 정하지 않은 큰 사건·인물이 없나요?'),
+ p06:L('역할|성격|동기|부족한 점|말투|습관|외형|말투 예시 대사가 인물별 2개인가요?|두 인물이 쉽게 구분되나요?'),
+ p07:L('배경마다 ID(D01, D02)가 있나요?|불필요한 장소가 없나요?|공간 연결 순서가 있나요?|세계관 규칙이 정확히 세 문장인가요?|인물·사건·결말이 바뀌지 않았나요?'),
+ p08:L('막마다 핵심 사건이 있나요?|행동 → 감정 변화 → 다음 행동이 이어지나요?|감정이 표정·시선·몸짓으로 보이나요?|마지막에 감정 변화가 화살표 한 줄로 정리됐나요?|새 갈등이나 인물이 없나요?'),
+ px:L('주변 상황|표정·시선·손동작·자세|짧은 속마음|선택하는 행동|다음 장면과의 연결'),
+ p09:L('제목·장르·소재·톤·로그라인|M01·M02 이름과 프로필|배경(D01…) 설정|3막 핵심 사건|마지막 장면'),
+ p10:L('제목|로그라인|장르|독자|두 인물|세계관|핵심 사건|마지막 감정|A01과 이름·설정이 같은가요?'),
+ p11:L('세 구간이 한 문장씩 표로 나왔나요?|각 구간이 4컷 분량인가요?|앞 구간이 다음 구간으로 이어지나요?|다음 화 예고 없이 마무리되나요?'),
+ p12:L('C01~C12 열두 문장인가요?|한 문장에 중심 행동이 하나인가요?|누가·어디에서·무엇을 하는지 분명한가요?|감정이 눈에 보이게 표현됐나요?|회상이 현재와 구분되나요?|마지막 컷이 마무리되나요?'),
+ p13:L('컷 번호 C01~C12|장면 설명과 배경|등장인물 / 표정 / 동작|대사 또는 내레이션|컷 크기|강조 포인트'),
+ p14:L('컷 번호와 장면 이름|M01 등장 여부|M02 등장 여부|M03 등장 여부|배경 ID와 장소 이름|카메라 위치|인물의 화면 위치|필요한 소품|「확인 필요」 항목을 봤나요?'),
+ p15:L('C01~C12가 빠짐없이 있나요?|대사가 인물·행동·감정과 맞나요?|말풍선이 40자 이내, 한 컷에 3개 이하인가요?|침묵인 컷의 문장 칸이 비었나요?|대사표와 A02의 문장이 같은가요?'),
+ p16:L('M01·M02 얼굴·머리·몸·의상·색·신발·소품|공통 화풍 기준표|화풍 그림의 머리·의상을 가져오지 않았나요?|충돌하는 설정을 확인 항목으로 표시했나요?'),
+ p17:L('A03의 얼굴·머리와 같은가요?|의상·색·신발·소품이 맞나요?|선과 채색이 화풍 그림과 비슷한가요?|손가락이 자연스러운가요?'),
+ p18:L('A03의 얼굴·머리와 같은가요?|의상·색·신발·소품이 맞나요?|M01과 쉽게 구분되나요?|손가락이 자연스러운가요?'),
+ p18b:L('A03의 얼굴·머리와 같은가요?|의상·색·신발·소품이 맞나요?|M01·M02와 쉽게 구분되나요?|손가락이 자연스러운가요?'),
+ p19:L('확정 기준 이미지와 용도|인물별 외형 기준표|공통 화풍 기준표|이후 컷 제작의 유지 규칙'),
+ p20:L('공간 배치|주요 물건|색과 빛|카메라 위치|새 장소가 추가되지 않았나요?'),
+ p21:L('공간 구조가 잘 보이나요?|주요 물건·색·빛이 맞나요?|인물이 없나요?|글자·말풍선이 없나요?'),
+ p23:L('C01~C12가 모두 있나요?|배경·인물 ID가 맞나요?|구도·동작·감정이 적혔나요?|대사가 A02와 같은가요?'),
+ cut:L('인물의 얼굴·머리·의상이 기준 그림과 같은가요?|배경 구조와 소품이 맞나요?|표정과 동작이 컷 내용과 같은가요?|손가락이 자연스러운가요?|화풍이 유지됐나요?'),
+ p37:L('두 인물이 기준 그림과 같은가요?|작품 분위기가 느껴지나요?|화풍이 유지됐나요?|손가락이 자연스러운가요?')};
+function writeBox(w,k,pb){const v=S.w[k]||={},s=sec('내가 정하기');s.append(el('<p class="hint">정하고 싶은 것만 적으세요. 비워 두면 AI가 제안해요. 적은 것은 프롬프트에 함께 복사돼요.</p>'),el('<p style="color:#d92d20;font-weight:700;font-size:17px;margin:6px 0"><span style="background:#d92d20;color:#fff;border-radius:6px;padding:2px 9px;margin-right:8px">중요</span>"확실하고 결정적인 사건"을 넣으세요!</p>'));
+ const g=el('<div></div>');WR[k].forEach((q,i)=>{g.append(el(`<p style="margin:12px 0 4px"><b>${q}</b></p>`),bind(el(`<input type="text" aria-label="${q}" style="width:100%">`),()=>v[q],x=>{v[q]=x},()=>pb.refresh()))});s.append(g);w.append(s)}
+function checkBox(w,key,list){const v=S.v[key]||={},s=sec('답 확인하기');s.append(el('<p class="hint">받은 결과를 하나씩 보고 괜찮으면 체크하세요.</p>'));const n=el('<p style="margin:10px 0"><b></b></p>'),count=()=>$('b',n).textContent=`${list.length}개 중 ${list.filter(q=>v[q]).length}개 확인`;
+ list.forEach(q=>{const l=el(`<label style="display:flex;gap:10px;align-items:flex-start;margin:9px 0;cursor:pointer"><input type="checkbox" style="width:20px;height:20px;flex:none;margin-top:2px"><span></span></label>`),c=$('input',l);$('span',l).textContent=q;c.checked=!!v[q];c.onchange=()=>{v[q]=c.checked;save();count()};s.append(l)});
+ const b=el('<button class="b sil">체크 안 한 것 고쳐 달라고 복사</button>');b.onclick=()=>{const r=list.filter(q=>!v[q]);if(!r.length)return toast('모두 확인했어요. 다음으로 가시면 돼요');copy('방금 결과에서 아래 항목이 부족하거나 맞지 않아. 이 부분을 고쳐서 전체를 다시 보여줘.\n'+r.map(q=>'- '+q.replace(/\?$/,'')).join('\n'))};count();s.append(n,b);w.append(s)}
+function task(w,k){const p=P[k];let pb;
+ if(k==='p01'){const s=sec('내 이야기 고르기'),G=['코믹','로맨스','복수','가족','힐링','미스터리','공포','판타지','액션','성장'],M=['유쾌하게','달달하게','통쾌하게','따뜻하게','긴장감 있게','뭉클하게'];
+  const chips=(q,list,key)=>{s.append(el(`<p style="margin-bottom:2px"><b>${q}</b></p>`));const c=el('<div class="chips"></div>');const inp=bind(el(`<input type="text" aria-label="${q}" placeholder="위에서 누르거나 직접 적어 주세요">`),()=>S[key],v=>{S[key]=v},()=>{pb.refresh();mark()});const mark=()=>[...c.children].forEach(b=>b.classList.toggle('on',S[key].split(/,\s*/).includes(b.textContent)));list.forEach(g=>{const b=el(`<button type="button">${g}</button>`);b.onclick=()=>{const a=S[key].split(/,\s*/).filter(Boolean),i=a.indexOf(g);i<0?a.push(g):a.splice(i,1);S[key]=a.join(', ');inp.value=S[key];save();mark();pb.refresh()};c.append(b)});s.append(c,inp);mark();s.append(el('<div style="height:16px"></div>'))};
+  pb=promptBox(k);chips('어떤 장르로 만들고 싶나요?',G,'genre');chips('넣고 싶은 소재나 경험이 있나요?',['AI 공부','연인과의 다툼','가족 여행','직장 생활','반려동물'],'material');chips('전체 분위기는 어땠으면 좋겠나요?',M,'mood');w.append(s)}
+ if(p.f==='deep'){const s=sec('더 살리고 싶은 장면'),g=el('<div class="f"></div>');['강조하고 싶은 장면','독자가 느낄 감정','부각하고 싶은 부분'].forEach((q,i)=>g.append(el(`<label for="dp${i}">${q}</label>`),bind(el(`<input type="text" id="dp${i}">`),()=>S.deep[i],v=>{S.deep[i]=v},()=>pb.refresh())));s.append(g);w.append(s)}
+ if(p.f==='style'){const s=sec('화풍 그림 (B01) 넣기');s.append(el('<p>내가 좋아하는 화풍의 그림 한 장이에요. 선과 색의 느낌만 참고해요. 직접 만든 그림을 쓰면 가장 좋아요.</p>'),dropBox(S.img.B01,'화풍 그림을 넣어 주세요',f=>setRef('B01',f[0])));const g=el('<div class="f"><label for="sty">화풍 이름</label></div>');g.append(bind(el('<input type="text" id="sty">'),()=>S.style,v=>{S.style=v},()=>pb.refresh()));s.append(g);w.append(s)}
+ if(k==='p02'){pb=promptBox(k);check2(w,pb)}
+ if(WR[k]){pb=promptBox(k);writeBox(w,k,pb)}
+ let at=(p.at||[]).filter(x=>x!=='M03'||has3());
+ if(k==='p21'){const s=sec('어떤 배경을 그릴까요?'),c=el('<div class="chips"></div>');if(!S.bgs.some(b=>b.id===S.cd))S.cd='D01';S.bgs.forEach(b=>{const x=el(`<button type="button" class="${b.id===S.cd?'on':''}">${b.id} ${esc(b.name)}${S.img[b.id]?' (있음)':''}</button>`);x.onclick=()=>{S.cd=b.id;save();draw()};c.append(x)});s.append(c);w.append(s);at=S.cd==='D01'?['M01','B01']:['D01','B01']}
+ pb=pb||promptBox(k);
+ const s1=sec('1. 복사해서 AI에게 보내기');const A=attach(at);if(k==='p18')s1.append(el('<ol><li>아래 M01 그림의 「복사」를 눌러 AI 대화창에 붙여 넣으세요.</li><li>「기준 문서까지 함께 복사」를 눌러 같은 대화창에 붙여 넣고 보내세요.</li><li>AI가 그려 준 그림을 「2. 결과물 넣기」 칸에 넣으세요.</li></ol>'));else s1.append(howTo(!!(k==='p21'?S.cd:p.im),!!A));if(A)s1.append(A);s1.append(pb);w.append(s1);
+ const im=k==='p21'?S.cd:p.im;
+ if(im){const s=sec('2. 결과물 넣기');s.append(el(`<p>AI가 그린 그림을 여기에 넣어 주세요. 마음에 안 들면 AI에게 고쳐 달라고 한 뒤 다시 넣으면 바뀌어요.</p>`),dropBox(S.img[im],`${im==='COVER'?'표지':esc(refName(im))} 그림을 넣어 주세요`,f=>setRef(im,f[0])));w.append(s);if(VF[k])checkBox(w,im==='COVER'?k:k+'_'+im,VF[k]);return}
+ const s2=sec('2. 결과물 붙여 넣기');s2.append(el('<p class="hint">AI의 답을 그대로 붙여 넣으세요. 마음에 안 드는 문장은 여기서 바로 고쳐도 돼요.</p>'));
+ const oops=el('<div class="warn" role="alert" hidden><b>AI에게 보낼 요청문이 들어 있어요.</b> 이 글을 ChatGPT에 보내고, <b>AI가 써 준 답</b>을 여기에 다시 붙여 넣으세요.</div>');const flat=t=>(t||'').replace(/\s/g,''),check=()=>{const h=flat(prompt_(k)).slice(0,40),v=flat(S.ans[k]);oops.hidden=!(h&&(v.startsWith(h)||v.startsWith('내이야기가바뀌었어.')))};check();s2.append(oops);
+ const fixer=el('<div></div>');const sync=()=>{fixer.innerHTML='';if(!linked(k))return;const bx=bulkBox();if(bx)fixer.append(bx);const mine=(S.ans[k]||'').trim(),real=mine&&!isReq(k,mine),from=src(),old=stale(k),name=story()?esc(srcName()):'';
+  if(k!==from&&story()){const x=el(`<div class="${old?'warn':'sync'}">${old?`<b>이야기가 바뀌었어요.</b> 「${name}」에 맞게 이 글을 고쳐 주세요.`:`지금 기준은 「${name}」이에요.`}<div class="row" style="margin-top:8px"><button type="button" class="b ${old?'go':'s'} sil">바뀐 이야기에 맞춰 고치기</button>${old?'<button type="button" class="b s">이 글은 그대로 둘게요</button>':''}</div></div>`),[go_,keep]=x.querySelectorAll('button');
+   go_.onclick=()=>copy(`내 이야기가 바뀌었어. 아래 [바뀐 글]이 기준이야.\n「${P[k].t}」 단계의 글을 [바뀐 글]에 맞게 다시 써줘.\n- [바뀐 글]과 다른 내용이 있으면 무조건 [바뀐 글]을 따라줘.\n- [바뀐 글]에 없는 사건이나 인물은 새로 만들지 마.\n${real?'- [지금 글]의 형식과 항목은 그대로 두고, 바뀐 부분만 고쳐줘.\n':''}- 설명 없이 고친 글만 써줘.\n\n[이 단계에서 해야 하는 일]\n${prompt_(k)}${real?'\n\n[지금 글]\n'+mine:''}\n\n[바뀐 글: ${srcName()}]\n${story()}`,'복사했어요. ChatGPT에 붙여 넣고, 답을 아래 결과물 칸에 넣어 주세요');
+   if(keep)keep.onclick=()=>{S.base[k]=sig(story());save();side();sync()};fixer.append(x)}
+  if(real){const y=el(`<div class="sync"><b>여기서 이야기를 바꿨나요?</b> 아래 결과물 칸을 먼저 고친 뒤 누르면, 다른 단계에 「↻ 고쳐 주세요」가 떠요.<div class="row" style="margin-top:8px"><button type="button" class="b s sil">이 글에 맞춰 다른 단계 고치기</button></div></div>`);
+   y.querySelector('button').onclick=()=>{lead(k);save();side();sync()};fixer.append(y)}};
+ sync();s2.append(fixer);
+ const note=el('<div></div>');const ta=bind(el(`<textarea class="big" aria-label="결과물" placeholder="AI의 답을 여기에 붙여 넣으세요"></textarea>`),()=>S.ans[k],v=>{S.ans[k]=v;if(follow(k)&&!isReq(k,v)){(S.base??={})[k]=sig(story())}},()=>{side();react();check();sync()});const big=el('<div style="text-align:right;margin-top:6px"><button type="button" class="b s pearl">칸 크게 보기 ▼</button> <button type="button" class="b s undo sil">예전 내용으로 되돌리기 ↩</button></div>'),bb=$('button',big);let open=false;const fit=()=>{ta.style.height='auto';ta.style.height=(ta.scrollHeight+4)+'px'};bb.onclick=()=>{open=!open;if(open)fit();else ta.style.height='';bb.textContent=open?'칸 작게 보기 ▲':'칸 크게 보기 ▼'};ta.addEventListener('input',()=>{if(open)fit()});const changed=(x,y)=>{let i=0,j=0;const n=Math.min(x.length,y.length);while(i<n&&x[i]===y[i])i++;while(j<n-i&&x[x.length-1-j]===y[y.length-1-j])j++;return Math.max(x.length,y.length)-i-j};const ub=$('.undo',big),H=()=>((S.hist??={})[k]??=[]);let last=ta.value,t0=0,undoing=false;const paint=()=>{ub.disabled=!H().length;ub.style.opacity=ub.disabled?.45:1};ta.addEventListener('input',e=>{const now=Date.now();if(!undoing&&(now-t0>3000||e.inputType==='insertFromPaste'||changed(last,ta.value)>30)&&last.trim()&&H().at(-1)!==last){H().push(last);if(H().length>10)H().shift();save()}t0=undoing?0:now;last=ta.value;paint()});ub.onclick=()=>{if(!H().length)return;undoing=true;ta.value=H().pop();ta.dispatchEvent(new Event('input'));undoing=false;toast('예전 내용으로 되돌렸어요')};paint();s2.append(ta,big,note);w.append(s2);
+ const say=(ok,t)=>{note.innerHTML='';if(t){const n=el(`<p class="${ok?'good':'warn'}" style="margin:12px 0 0"></p>`);n.textContent=t;note.append(n)}};
+ let ex=null;
+ function react(){const t=(S.ans[k]||'').trim();if(p.f==='lines'){if(!t)return say();const L=readLines(t);if(L.length){S.lines=L;save();say(1,`대사 ${L.length}줄을 아래 표에 담았어요.`)}else say(0,'대사표를 찾지 못했어요. 표까지 모두 복사했는지 봐 주세요. 아래 표에 직접 적어도 돼요.');ex&&ex()}
+  if(p.f==='rows'){if(!t)return say();const n=fillRows();save();n===12?say(1,'12컷에 모두 나눠 담았어요. 다음으로 가면 컷마다 내용이 들어 있어요.'):say(0,n?`12컷 중 ${n}컷만 찾았어요. 답이 끝까지 복사됐는지 봐 주세요. 없는 컷은 직접 적어도 돼요.`:'컷 번호(C01~C12)를 찾지 못했어요. 답이 끝까지 복사됐는지 봐 주세요.')}
+  if(p.f==='json'){if(!t)return say();const j=readJson(t);if(!j)return say(0,'대사 데이터를 읽지 못했어요. { 부터 } 까지 모두 복사했는지 봐 주세요.');S.lines=j.lines;if(j.title&&!S.title){S.title=j.title;side()}bubbles(true);save();say(1,`말풍선 ${j.lines.length}개를 12컷에 넣었어요. 「말풍선 넣고 완성하기」에서 자리를 옮길 수 있어요.`)}}
+ if(k==='p09'){const s=sec('A01 내려받아 읽어 보기');s.append(el('<p>A01은 지금까지 정한 내용을 한 장에 모은 설명서예요. 초안이라 정확하지 않아도 괜찮아요. 내려받아 한 번 읽어 보면 이게 무엇인지 알 수 있어요.</p>'));const b=el('<button type="button" class="b">A01 내려받기</button>');b.onclick=()=>{const t=(S.ans.p09||'').trim();if(!t)return toast('먼저 위 칸에 AI의 답을 붙여 넣어 주세요');down(new Blob(['\ufeff'+t.replace(/\r?\n/g,'\r\n')],{type:'text/plain;charset=utf-8'}),'A01 창작 기준 문서.txt');toast('「다운로드」 폴더에 저장했어요')};s.append(b);const up=()=>{const t=(S.ans.p09||'').trim();s.style.display=t&&!isReq('p09',t)?'':'none'};up();w.addEventListener('input',up);w.append(s)}
+ if(p.f==='names'){const s=sec('3. 제목과 이름 적어 두기'),g=el('<div class="f"></div>');s.append(el('<p class="hint">여기 적은 이름이 앞으로 모든 단계에 들어가요.</p>'));[['작품 제목',()=>S.title,v=>{S.title=v}],['주인공 (M01)',()=>S.names.M01,v=>{S.names.M01=v}],['상대 인물 (M02)',()=>S.names.M02,v=>{S.names.M02=v}],['조연 (M03)',()=>S.names.M03,v=>{S.names.M03=v}]].forEach(([l,a,b],i)=>g.append(el(`<label for="nm${i}">${l}</label>`),bind(el(`<input type="text" id="nm${i}">`),a,b,side)));s.append(g);w.append(s)}
+ if(p.f==='bgs'){const s=sec('3. 장소 이름 적어 두기'),g=el('<div class="f"></div>');S.bgs.forEach((b,i)=>g.append(el(`<label for="bg${i}">${b.id}</label>`),bind(el(`<input type="text" id="bg${i}" placeholder="예: 원룸 책상">`),()=>b.name,v=>{b.name=v})));const r=el('<div class="row" style="margin-top:12px"></div>'),a=el('<button class="b s">장소 하나 더</button>'),x=el('<button class="b s">마지막 장소 빼기</button>');a.disabled=S.bgs.length>5;x.disabled=S.bgs.length<2;a.onclick=()=>{S.bgs.push({id:'D0'+(S.bgs.length+1),name:''});save();draw()};x.onclick=async()=>{const b=S.bgs.at(-1);if((b.name||S.img[b.id])&&!await ask(`${b.id} ${b.name}을(를) 뺄까요?${S.img[b.id]?' 넣어 둔 배경 그림도 함께 빠져요.':''}`,'빼기'))return;S.bgs.pop();if(S.img[b.id]){delImg(S.img[b.id]);delete S.img[b.id]}S.cuts.forEach(c=>c.bg=c.bg.filter(d=>d!==b.id));save();draw()};r.append(a,x);s.append(g,r);w.append(s)}
+ if(p.f==='lines'){const s=sec('3. 대사표 확인하기'),box=el('<div></div>');s.append(box);w.append(s);ex=()=>lineTable(box);ex()}
+ if(VF[k])checkBox(w,k,VF[k])}
+const KN={say:'대사',think:'속마음',nar:'내레이션'};
+function lineTable(box){box.innerHTML='';if(!S.lines.length){box.append(el('<p class="hint">아직 대사가 없어요. 위에 답을 붙여 넣거나, 아래 단추로 한 줄씩 적어 주세요.</p>'))}
+ else{const t=el('<table><thead><tr><th>컷</th><th>화자</th><th>종류</th><th>문장</th><th></th></tr></thead><tbody></tbody></table>'),b=$('tbody',t);S.lines.forEach((l,i)=>{const r=el(`<tr><td><select aria-label="컷">${CN.map(c=>`<option ${c===l.c?'selected':''}>${c}</option>`).join('')}</select></td><td style="width:120px"></td><td><select aria-label="종류">${Object.entries(KN).map(([a,n])=>`<option value="${a}" ${a===l.k?'selected':''}>${n}</option>`).join('')}</select></td><td></td><td><button class="b s">빼기</button></td></tr>`),d=r.children;$('select',d[0]).onchange=e=>{l.c=e.target.value;save()};$('select',d[2]).onchange=e=>{l.k=e.target.value;save()};d[1].append(bind(el('<input type="text" aria-label="화자">'),()=>l.who,v=>{l.who=v}));const h=el('<span class="hint"></span>'),lim=()=>{h.textContent=l.t.length>40?`${l.t.length}자예요. 40자 안으로 줄이면 말풍선에 보기 좋아요.`:''};d[3].append(bind(el('<input type="text" aria-label="문장">'),()=>l.t,v=>{l.t=v},lim),h);lim();$('button',d[4]).onclick=()=>{S.lines.splice(i,1);save();lineTable(box)};b.append(r)});box.append(t)}
+ const a=el('<button class="b s" style="margin-top:12px">대사 한 줄 더하기</button>');a.onclick=()=>{const last=S.lines.at(-1);S.lines.push({c:last?last.c:'C01',who:S.names.M01,k:'say',t:''});save();lineTable(box)};box.append(a)}
+
+function cutView(w){const c=cut(),n=cutN(),part=S.cc<4?'시작':S.cc<8?'전개':'결말';let pb,A;
+ const s0=sec(`${n} 내용 <span class="hint" style="font-family:inherit">${part} 구간</span>`);const ta=bind(el(`<textarea style="min-height:150px" aria-label="${n} 내용" placeholder="P23의 답을 붙여 넣으면 저절로 채워져요. 직접 적어도 돼요. 누가, 어디에서, 무엇을 하나요?"></textarea>`),()=>c.desc,v=>{c.desc=v},()=>pb.refresh());s0.append(ta);
+ const row=(t,list,on,fn)=>{const r=el(`<div class="row" style="margin-top:12px"><b style="width:84px">${t}</b><div class="chips" style="margin:0"></div></div>`);list.forEach(([v,l])=>{const b=el(`<button type="button" class="${on(v)?'on':''}" aria-pressed="${on(v)}">${esc(l)}</button>`);b.onclick=()=>{fn(v);save();b.classList.toggle('on',on(v));b.setAttribute('aria-pressed',on(v));mid();pb.refresh()};$('.chips',r).append(b)});return r};
+ s0.append(row('나오는 사람',['M01','M02',...(S.names.M03||S.img.M03?['M03']:[])].map(m=>[m,refName(m)]),m=>c.who[m],m=>{c.who[m]=!c.who[m]}),row('배경',S.bgs.map(b=>[b.id,refName(b.id)]),d=>c.bg.includes(d),d=>{c.bg=c.bg.includes(d)?c.bg.filter(x=>x!==d):[...c.bg,d].sort()}));w.append(s0);
+ const s1=sec('1. 복사해서 AI에게 보내기'),hold=el('<div></div>');const mid=()=>{hold.innerHTML='';const x=attach([...['M01','M02','M03'].filter(m=>c.who[m]),...c.bg,'B01']);if(x)hold.append(x)};pb=promptBox('cut',{label:`${n} 프롬프트 복사하기`});mid();s1.append(howTo(true,!!hold.firstChild),hold,pb);w.append(s1);
+ const s2=sec('2. 결과물 넣기');s2.append(dropBox(c.imgs[c.pick],`${n} 그림을 넣어 주세요`,addCut));
+ if(c.imgs.length){const v=el('<div class="vers"></div>');c.imgs.forEach((id,i)=>{const d=el(`<div><button class="v ${i===c.pick?'on':''}" aria-label="${i+1}번째 그림 고르기"><img src="${I[id]||''}" alt=""></button>${i===c.pick?'<b>쓰는 그림</b> ':''}<button class="b s">빼기</button></div>`);$('.v',d).onclick=()=>{c.pick=i;save();draw()};$('.b',d).onclick=async()=>{if(!await ask('이 그림을 뺄까요?','빼기'))return;c.imgs.splice(i,1);c.pick=Math.max(0,Math.min(c.pick-(i<c.pick?1:0),c.imgs.length-1));delImg(id);save();draw()};v.append(d)});s2.append(v,el('<p class="hint" style="margin:10px 0 0">고친 그림을 또 넣으면 모두 남아 있어요. 가장 좋은 그림을 눌러서 고르세요.</p>'))}w.append(s2);
+ const s3=sec('3. 고치고 싶을 때');s3.append(el('<p>한두 군데씩 고치는 게 좋아요. 화풍이 풀렸을 때는 오른쪽 단추를 쓰고 B01 그림을 함께 붙이세요.</p>'),bind(el('<textarea style="min-height:84px" aria-label="고칠 점" placeholder="예: 왼손 손가락을 다섯 개로 그려줘"></textarea>'),()=>c.fix,v=>{c.fix=v}));const r=el('<div class="row" style="margin-top:10px"></div>'),a=el('<button class="b">그림 일부 수정</button>'),b=el('<button class="b">달라진 화풍 복원</button>');a.onclick=()=>c.fix.trim()?copy(prompt_('fix')):toast('고칠 점을 먼저 적어 주세요');b.onclick=()=>copy(prompt_('restyle'));r.append(a,b);s3.append(r);w.append(s3);checkBox(w,'cut_'+n,VF.cut)}
+
+/* ---------- 완성 ---------- */
+const W=1080,FN={gd:'"Gowun Dodum","Malgun Gothic",sans-serif',jua:'"Jua","Malgun Gothic",sans-serif',pen:'"Nanum Pen","Malgun Gothic",sans-serif'};
+const SZ={big:1,mid:.78,small:.56};
+const IM={};const getIm=async id=>IM[id]||(IM[id]=await load(I[id]));
+function bubbles(force){if(!force&&S.cuts.some(c=>c.b.length))return;S.cuts.forEach((c,i)=>{const L=S.lines.filter(l=>l.c===CN[i]&&l.t.trim());c.b=L.map((l,j)=>{const nar=l.k==='nar',left=l.pos?l.pos==='left':(l.who===S.names.M02&&S.names.M02?false:j%2===0),x=nar?W/2:left?W*.29:W*.71;return{k:l.k,t:l.t,x,y:110+j*190,w:nar?760:430,fs:44,f:'gd',tail:!nar,dx:left?60:-60,dy:150}})})}
+function wrapT(x,t,mw){const o=[];for(const p of t.split('\n')){let l='';for(const w of p.split(' ')){const n=l?l+' '+w:w;if(x.measureText(n).width<=mw){l=n;continue}if(l){o.push(l);l=''}let s='';for(const ch of w){if(x.measureText(s+ch).width>mw&&s){o.push(s);s=''}s+=ch}l=s}o.push(l)}return o}
+function box(x,b){x.font=`${b.fs}px ${FN[b.f]||FN.gd}`;const L=wrapT(x,b.t||' ',b.w),lh=b.fs*1.34,tw=Math.max(...L.map(l=>x.measureText(l).width));const px=b.k==='nar'?30:b.k==='title'?0:b.fs*.95,py=b.k==='nar'?20:b.k==='title'?0:b.fs*.62;return{L,lh,w:tw+px*2,h:L.length*lh+py*2}}
+function rr(x,X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r)}
+function bub(x,b,on){const m=box(x,b),X=b.x-m.w/2,Y=b.y-m.h/2;x.save();x.lineJoin='round';
+ if(b.k==='title'){x.textAlign='center';x.textBaseline='middle';x.lineWidth=b.fs*.2;x.strokeStyle='#26345c';x.fillStyle='#fff';m.L.forEach((l,i)=>{const y=Y+m.lh*(i+.5);x.strokeText(l,b.x,y);x.fillText(l,b.x,y)})}
+ else{const r=b.k==='nar'?4:Math.min(m.h/2,b.k==='think'?90:64);x.lineWidth=1;x.strokeStyle='#000';x.fillStyle=b.k==='nar'?'#fff3d3':'#fff';
+  if(b.tail&&b.k==='say'){const tx=b.x+b.dx,ty=b.y+b.dy,a=Math.atan2(b.dy/m.h,b.dx/m.w),vert=Math.abs(b.dy)/m.h>=Math.abs(b.dx)/m.w,g=Math.min(28,m.w*.13,m.h*.3),cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));let p1,p2;if(vert){const bx=cl(b.x+b.dx*.35,X+r*.7+g,X+m.w-r*.7-g),by=b.dy>0?Y+m.h-3:Y+3;p1=[bx-g,by];p2=[bx+g,by]}else{const by=cl(b.y+b.dy*.35,Y+m.h*.35,Y+m.h*.65),bx=b.dx>0?X+m.w-3:X+3;p1=[bx,by-g];p2=[bx,by+g]}
+   const tri=()=>{x.beginPath();x.moveTo(...p1);x.lineTo(tx,ty);x.lineTo(...p2)};rr(x,X,Y,m.w,m.h,r);x.fill();x.stroke();tri();x.fill();x.stroke();x.save();rr(x,X+2,Y+2,m.w-4,m.h-4,Math.max(0,r-2));x.clip();x.beginPath();x.moveTo(...p1);x.lineTo(...p2);x.lineWidth=9;x.strokeStyle='#fff';x.stroke();x.restore()}
+  else{if(b.tail&&b.k==='think'){for(const[k,R]of[[.62,15],[.82,10],[1,6]]){x.beginPath();x.arc(b.x+b.dx*k,b.y+Math.sign(b.dy||1)*Math.max(m.h/2+14,0)*(k<.7?1:0)+(k<.7?0:b.dy*k),R,0,7);x.fill();x.stroke()}}
+   if(b.k==='think')x.setLineDash([16,9]);rr(x,X,Y,m.w,m.h,r);x.fill();x.stroke();x.setLineDash([])}
+  x.fillStyle='#1f2740';x.textAlign='center';x.textBaseline='middle';m.L.forEach((l,i)=>x.fillText(l,b.x,Y+(m.h-m.L.length*m.lh)/2+m.lh*(i+.52)))}
+ if(on){x.setLineDash([12,8]);x.lineWidth=4;x.strokeStyle='#d9607f';x.strokeRect(X-12,Y-12,m.w+24,m.h+24);x.setLineDash([]);if(b.tail&&b.k!=='nar'){x.beginPath();x.arc(b.x+b.dx,b.y+b.dy,17,0,7);x.fillStyle='#f3b52c';x.fill();x.strokeStyle='#1f2740';x.stroke()}}
+ x.restore();return{X,Y,...m}}
+const unit=i=>i<0?S.cover:S.cuts[i],uImg=i=>i<0?S.img.COVER:S.cuts[i].imgs[S.cuts[i].pick];
+async function geo(i){const u=unit(i),id=uImg(i);const im=id&&I[id]?await getIm(id).catch(()=>null):null;const w=Math.round(W*(i<0?1:SZ[u.size]||1)),h=im?Math.round(w*im.height/im.width):Math.round(w*.66);return{u,im,w,h,x:Math.round((W-w)/2),H:h+(u.gap||0)}}
+function paint(x,g,i,on,bare){x.fillStyle=S.bgc;x.fillRect(0,0,W,g.H);if(g.im){x.imageSmoothingQuality='high';x.drawImage(g.im,g.x,0,g.w,g.h);if(i>=0){x.lineWidth=5;x.strokeStyle='#1f2740';if(g.w<W)x.strokeRect(g.x+2.5,2.5,g.w-5,g.h-5)}}else{x.fillStyle='#e9eef8';x.fillRect(g.x,0,g.w,g.h);x.fillStyle='#5d6785';x.font=`44px ${FN.jua}`;x.textAlign='center';x.fillText(`${CN[i]} 그림이 아직 없어요`,W/2,g.h/2)}
+ if(!bare)g.u.b.forEach((b,j)=>bub(x,b,on===j))}
+async function finView(w){await Promise.all(['Jua','Gowun Dodum','Nanum Pen'].map(f=>document.fonts.load(`40px "${f}"`,'가').catch(()=>0)));if(S.cur!=='fin')return;
+ bubbles(false);save();
+ if(!S.cover.v2){S.cover.b=S.cover.b.filter(q=>q.k!=='title');S.cover.v2=true;save()}
+ const lost=CN.filter((_,i)=>!S.cuts[i].imgs.length);if(lost.length)w.insertBefore(el(`<p class="warn">아직 그림이 없는 컷이 있어요: ${lost.join(', ')}. 저장할 때는 그림이 있는 컷만 들어가요.</p>`),$('.ft',w));
+ const e=el('<div class="ed"><div class="page"></div><div class="side"></div></div>');w.insertBefore(e,$('.ft',w));const pg=$('.page',e),sd=$('.side',e);const list=[...(S.img.COVER&&S.cover.on?[-1]:[]),...CN.keys()];const cv={};
+ const re=async i=>{const g=await geo(i),c=cv[i];if(!c)return;c.width=W;c.height=g.H;paint(c.getContext('2d'),g,i,sel&&sel.i===i?sel.j:-1);c.parentElement.classList.toggle('sel',!!sel&&sel.i===i)};
+ const reAll=()=>Promise.all(list.map(re));
+ for(const i of list){const d=el(`<div class="cw"><canvas aria-label="${i<0?'표지':CN[i]}"></canvas></div>`),c=$('canvas',d);cv[i]=c;pg.append(d);let dr=null;const pos=ev=>{const r=c.getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*W/r.width]};
+  c.onpointerdown=ev=>{const[x,y]=pos(ev),u=unit(i),X=c.getContext('2d'),old=sel;let hit=-1,tail=false;if(sel&&sel.i===i&&u.b[sel.j]){const b=u.b[sel.j];if(b.tail&&b.k!=='nar'&&Math.hypot(x-b.x-b.dx,y-b.y-b.dy)<34){hit=sel.j;tail=true}}if(hit<0)for(let j=u.b.length-1;j>=0;j--){const b=u.b[j],m=box(X,b);if(Math.abs(x-b.x)<m.w/2+12&&Math.abs(y-b.y)<m.h/2+12){hit=j;break}}
+   sel={i,j:hit};if(hit>=0){const b=u.b[hit];dr={b,tail,ox:x-b.x,oy:y-b.y};c.setPointerCapture(ev.pointerId);ev.preventDefault()}if(old&&old.i!==i)re(old.i);re(i);panel()};
+  c.onpointermove=ev=>{const[x,y]=pos(ev);if(!dr){c.style.cursor=unit(i).b.some(b=>{const m=box(c.getContext('2d'),b);return Math.abs(x-b.x)<m.w/2&&Math.abs(y-b.y)<m.h/2})?'grab':'default';return}const b=dr.b;if(dr.tail){b.dx=x-b.x;b.dy=y-b.y}else{const m=box(c.getContext('2d'),b);b.x=Math.max(m.w/2+4,Math.min(W-m.w/2-4,x-dr.ox));b.y=Math.max(m.h/2+4,Math.min(c.height-m.h/2-4,y-dr.oy))}re(i)};
+  c.onpointerup=c.onpointercancel=()=>{if(dr){dr=null;save()}}}
+ function panel(){sd.innerHTML='';const u=sel?unit(sel.i):null,b=sel&&sel.j>=0?u.b[sel.j]:null;
+  if(list.includes(-1)&&!S.cover.b.some(q=>q.k==='title')){const t=sec('표지에 제목이 없나요?'),a=el('<button class="b pearl">제목 넣기</button>');a.onclick=()=>{S.cover.b.push({k:'title',t:S.title||'제목을 적어 주세요',x:W/2,y:170,w:940,fs:118,f:'jua'});sel={i:-1,j:S.cover.b.length-1};save();re(-1);panel()};t.append(a);sd.append(t)}
+  const s0=sec('웹툰 저장하기'),g1=el('<button class="b go">긴 웹툰 한 장으로 저장</button>'),g2=el('<button class="b">컷마다 따로 저장 (ZIP)</button>');g1.onclick=()=>exLong(g1);g2.onclick=()=>exZip(g2);const g3=el('<button class="b">컷마다 대사 없이 저장 (ZIP)</button>');g3.onclick=()=>exZip(g3,true);const r0=el('<div class="row"></div>');r0.append(g1,g2,g3);s0.append(r0,el('<p class="hint" style="margin:10px 0 0">「다운로드」 폴더에 저장돼요.</p>'));sd.append(s0);
+  if(b){const s=sec(b.k==='title'?'표지 제목':'말풍선');s.append(bind(el('<textarea style="min-height:84px" aria-label="말풍선 글"></textarea>'),()=>b.t,v=>{b.t=v},()=>re(sel.i)));
+   const lb=(t,n)=>{const l=el(`<label>${t}</label>`);l.append(n);s.append(l)};
+   if(b.k!=='title'){const k=el(`<select>${Object.entries(KN).map(([a,n])=>`<option value="${a}">${n}</option>`).join('')}</select>`);k.value=b.k;k.onchange=()=>{b.k=k.value;b.tail=b.k!=='nar';if(!b.dy){b.dx=50;b.dy=150}save();re(sel.i);panel()};lb('종류 ',k)}
+   const f=el('<select><option value="gd">고운돋움</option><option value="jua">주아</option><option value="pen">손글씨</option></select>');f.value=b.f;f.onchange=()=>{b.f=f.value;save();re(sel.i)};lb('글꼴 ',f);
+   const rg=(t,key,a,z)=>{const r=el(`<input type="range" min="${a}" max="${z}">`);r.value=b[key];r.oninput=()=>{b[key]=+r.value;save();re(sel.i)};lb(t,r)};rg('글자 크기','fs',26,b.k==='title'?200:90);rg('한 줄 길이','w',160,1000);
+   if(b.k!=='title'&&b.k!=='nar'){const c=el('<label><input type="checkbox"> 꼬리 보이기 (노란 점을 끌면 움직여요)</label>');$('input',c).checked=b.tail;$('input',c).onchange=e=>{b.tail=e.target.checked;save();re(sel.i)};s.append(c)}
+   const x=el('<button class="b s" style="margin-top:12px">이 말풍선 빼기</button>');x.onclick=()=>{u.b.splice(sel.j,1);sel.j=-1;save();re(sel.i);panel()};if(b.k==='title'){x.textContent='제목 빼기';x.onclick=()=>{u.b.splice(sel.j,1);sel.j=-1;save();re(sel.i);panel()}}s.append(x);sd.append(s)}
+  if(sel&&sel.i>=0){const s=sec(CN[sel.i]+' 컷');const a=el('<button class="b s">말풍선 더하기</button>');a.onclick=()=>{let nx=W/2,ny=140;for(let i=0;i<30&&u.b.some(q=>Math.abs(q.x-nx)<300&&Math.abs(q.y-ny)<130);i++){ny+=150;if(ny>620){ny=140+(i%3)*30;nx=nx>W/2-1&&nx<W/2+1?260:W-260}}u.b.push({k:'say',t:'여기에 대사를 적어요',x:nx,y:ny,w:430,fs:44,f:'gd',tail:true,dx:50,dy:150});sel.j=u.b.length-1;save();re(sel.i);panel()};const lk=el('<button class="b s">그림 바꾸러 가기</button>');lk.onclick=()=>{S.cc=sel.i;go('cuts')};const r=el('<div class="row"></div>');r.append(a,lk);s.append(r);
+   const z=el('<select><option value="big">큰 컷</option><option value="mid">중간 컷</option><option value="small">작은 컷</option></select>');z.value=u.size;z.onchange=()=>{u.size=z.value;save();re(sel.i)};const l=el('<label>컷 크기 </label>');l.append(z);s.append(l);sd.append(s);s.append(gap(u))}
+  else if(sel&&sel.i<0)sd.append((()=>{const s=sec('표지');s.append(gap(u));return s})());
+  function gap(u){const l=el('<label>아래 공백 </label>'),r=el('<input type="range" min="0" max="500" step="10">');r.value=u.gap;r.oninput=()=>{u.gap=+r.value;save();re(sel.i)};l.append(r);return l}
+  if(!sel)sd.append(el('<section><p style="margin:0">컷이나 말풍선을 눌러 보세요. 말풍선은 끌어서 옮길 수 있어요.</p></section>'));
+  const s=sec('전체');const c=el('<select><option value="#ffffff">흰색</option><option value="#1f2740">짙은 남색</option><option value="#000000">검정</option></select>');c.value=S.bgc;c.onchange=()=>{S.bgc=c.value;save();reAll()};const l=el('<label>바탕색 </label>');l.append(c);s.append(l);
+  if(S.lines.length){const x=el('<button class="b s" style="margin-top:12px">대사표로 말풍선 다시 만들기</button>');x.onclick=async()=>{if(await ask('지금 말풍선을 모두 지우고 대사표로 다시 만들까요?','다시 만들기')){bubbles(true);sel=null;save();reAll();panel()}};s.append(x)}sd.append(s)}
+ panel();await reAll()}
+async function units(){const o=[];if(S.img.COVER&&S.cover.on)o.push(-1);CN.forEach((_,i)=>{if(S.cuts[i].imgs.length)o.push(i)});return o}
+const busy=async(b,f)=>{const t=b.textContent;b.disabled=true;b.textContent='저장하는 중';try{await f()}catch(e){toast('저장하지 못했어요. 브라우저를 다시 열고 한 번 더 눌러 주세요')}b.disabled=false;b.textContent=t};
+const blobOf=(c,t,q)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),t,q));
+const exLong=b=>busy(b,async()=>{const u=await units();if(!u.length)return toast('그림이 한 컷도 없어요. 먼저 컷 그림을 넣어 주세요');const G=[];let H=0;for(const i of u){const g=await geo(i);G.push([i,g,H]);H+=g.H}const k=Math.min(1,30000/H,Math.sqrt(1.9e8/(H*W))),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');x.fillStyle=S.bgc;x.fillRect(0,0,c.width,c.height);for(const[i,g,y]of G){x.setTransform(k,0,0,k,0,y*k);paint(x,g,i,-1)}down(await blobOf(c,'image/jpeg',.94),fname()+'.jpg');S.fin=1;save();side();toast('긴 웹툰을 저장했어요. 「다운로드」 폴더를 봐 주세요')});
+const CT=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[i]=c}return t})();const crc=a=>{let c=~0;for(const b of a)c=CT[(c^b)&255]^(c>>>8);return~c>>>0};
+function zip(fs){const E=new TextEncoder(),P_=[],C=[];let o=0;for(const[n,d]of fs){const N=E.encode(n),k=crc(d),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));h.setUint32(0,0x04034b50,1);h.setUint16(4,20,1);h.setUint16(6,0x800,1);h.setUint32(14,k,1);h.setUint32(18,d.length,1);h.setUint32(22,d.length,1);h.setUint16(26,N.length,1);h.setUint16(12,0x21,1);c.setUint32(0,0x02014b50,1);c.setUint16(4,20,1);c.setUint16(6,20,1);c.setUint16(8,0x800,1);c.setUint16(14,0x21,1);c.setUint32(16,k,1);c.setUint32(20,d.length,1);c.setUint32(24,d.length,1);c.setUint16(28,N.length,1);c.setUint32(42,o,1);P_.push(h.buffer,N,d);C.push(c.buffer,N);o+=30+N.length+d.length}const s=C.reduce((a,b)=>a+(b.byteLength??b.length),0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,1);e.setUint16(8,fs.length,1);e.setUint16(10,fs.length,1);e.setUint32(12,s,1);e.setUint32(16,o,1);return new Blob([...P_,...C,e.buffer],{type:'application/zip'})}
+const exZip=(b,bare)=>busy(b,async()=>{const u=await units();if(!u.length)return toast('그림이 한 컷도 없어요. 먼저 컷 그림을 넣어 주세요');const o=[];for(const i of u){const g=await geo(i),c=document.createElement('canvas');c.width=W;c.height=g.h;const x=c.getContext('2d');paint(x,g,i,-1,bare);o.push([(i<0?'00_표지':CN[i])+'.png',new Uint8Array(await(await blobOf(c,'image/png')).arrayBuffer())])}down(zip(o),fname()+(bare?'_컷별_대사없이.zip':'_컷별.zip'));S.fin=1;save();side();toast('컷별 그림을 저장했어요')});
+
+/* ---------- 작품 파일 ---------- */
+const used=()=>new Set([...Object.values(S.img),...S.cuts.flatMap(c=>c.imgs)]);
+function saveFile(){const im={};used().forEach(id=>{if(I[id])im[id]=I[id]});down(new Blob([JSON.stringify({app:'12컷 웹툰',S,im})],{type:'application/json'}),fname()+'.12컷');toast('작품을 저장했어요. 「다운로드」 폴더에 있어요')}
+async function wipe(){for(const id of Object.keys(I))await delImg(id);for(const k in IM)delete IM[k];I={}}
+async function openFile(f){try{const j=JSON.parse(await f.text());if(!j.S||!j.im||!Array.isArray(j.S.cuts)||j.S.cuts.length!==12)throw 0;if((S.title||Object.keys(S.ans).length||used().size)&&!await ask('지금 작품 대신 이 작품을 열까요? 지금 작품은 「작품 저장」을 해 두지 않았으면 사라져요.','열기'))return;await wipe();S={...blank(),...j.S};if(typeof S.v!=='object'||!S.v)S.v={};I={...j.im};if(db)for(const[k,v]of Object.entries(I))await tx('readwrite',s=>s.put(v,k));await flush();draw();toast('작품을 열었어요')}catch(e){toast('이 파일은 열 수 없어요. 「작품 저장」으로 만든 파일(.12컷)을 골라 주세요')}}
+async function init(){document.body.prepend(el(`<header><h1><span>12컷 웹툰 만들기</span></h1><span class="ti"></span><span id="sv" role="status"></span><button id="bo">작품 열기</button><button id="bs">작품 저장</button><button id="bn">완전 처음으로</button><input type="file" id="of" accept=".12컷,application/json" hidden></header>`));
+ $('#bs').onclick=saveFile;$('#bo').onclick=()=>$('#of').click();$('#of').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)openFile(f)};$('#bn').onclick=async()=>{if(await ask('새 작품을 시작할까요? 지금 작품은 「작품 저장」을 해 두지 않았으면 사라져요.','새로 시작')){await wipe();S=blank();sel=null;await flush();draw()}};
+ try{db=await open_();const s=await tx('readonly',s=>s.get('state'));if(s){S={...blank(),...JSON.parse(s)};if(typeof S.v!=='object'||!S.v)S.v={};for(const id of used()){const d=await tx('readonly',s=>s.get(id));if(d)I[id]=d}for(const k in S.img)if(!I[S.img[k]])delete S.img[k];S.cuts.forEach(c=>{c.imgs=c.imgs.filter(i=>I[i]);c.pick=Math.max(0,Math.min(c.pick,c.imgs.length-1))})}$('#sv').textContent='자동 저장됨'}catch(e){db=null;$('#sv').textContent='자동 저장이 안 돼요. 「작품 저장」을 눌러 주세요'}
+ if(!P[S.cur]||S.cur==='cut')S.cur='p01';draw()}
+init();
+</script></body></html>
